@@ -238,6 +238,15 @@
             "title": "Device Discoverability",
             "description": "Allows VacuumTube to be discovered by the YouTube mobile app on devices within the same local network. Relaunch after toggling"
         },
+        "device_discoverability_local_only": {
+            "title": "Local Network Only",
+            "description": "Only accepts discovery requests from private network addresses. Turn off if your network uses other addresses, and use a firewall to limit access instead. Relaunch after toggling"
+        },
+        "device_discoverability_port": {
+            "title": "Discovery Port",
+            "description": "TCP port used for device discovery. Pick a fixed port to allow it through a firewall (UDP 1900 is also needed). Relaunch after changing",
+            "random": "Random"
+        },
         "mac_permissions": {
             "title": "Permissions",
             "description": "Manage macOS permissions used by VacuumTube.",

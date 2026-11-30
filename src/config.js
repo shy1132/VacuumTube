@@ -55,6 +55,8 @@ const defaults = { //mess
     touch_overlay: true, //whether or not to enable the touch overlay interface when touch is detected
     controller_support: true, //whether or not to enable game controller support
     device_discoverability: true, //whether or not to enable DIAL support
+    device_discoverability_port: 0, //tcp port for the DIAL http server, 0 picks a random free port
+    device_discoverability_local_only: true, //whether or not to only answer DIAL requests from private network addresses
     auto_update: true, //whether or not to download and install updates automatically (only on installs that support it)
     screensaver_enabled: false, //whether or not to enable the inactivity dimmer screensaver
     screensaver_timeout: 5, //inactivity time in minutes before dimming
