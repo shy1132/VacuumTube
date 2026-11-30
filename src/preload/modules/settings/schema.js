@@ -124,6 +124,7 @@ module.exports = (locale) => [
                 id: 'devices',
                 rows: [
                     { type: 'toggle', key: 'device_discoverability' },
+                    { type: 'choice', key: 'device_discoverability_port', options: [ 0, 56789, 8008 ], format: (port) => ({ 0: locale.device_discoverability_port.random, 56789: '56789 (DIAL)', 8008: '8008 (Chromecast)' })[port] ?? String(port), dependsOn: 'device_discoverability' },
                     { type: 'link', page: 'mac_permissions', title: locale.mac_permissions.title, hide: process.platform !== 'darwin' }
                 ]
             }

@@ -36,11 +36,11 @@ function baseFor(req) {
     return `http://${req.socket.localAddress}:${req.socket.localPort}`;
 }
 
-function listen() {
+function listen(port = 0) {
     return new Promise((resolve, reject) => {
         server.once('error', reject)
 
-        server.listen(0, '0.0.0.0', () => { //ipv4 only
+        server.listen(port, '0.0.0.0', () => { //ipv4 only
             server.off('error', reject)
             module.exports.port = server.address().port;
             resolve()
