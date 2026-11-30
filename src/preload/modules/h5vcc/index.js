@@ -38,7 +38,7 @@ async function startDial() {
 
     try {
         await waitForDeviceId()
-        await http.listen(config.device_discoverability_port)
+        await http.listen(config.device_discoverability_port, config.device_discoverability_local_only)
         discover.start()
 
         console.log('[h5vcc] DIAL: Server started')
