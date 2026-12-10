@@ -46,8 +46,58 @@ const youtubeUrl = 'https://www.youtube.com/tv'
 const runningOnSteam = process.env.SteamOS === '1' && process.env.SteamGamepadUI === '1'
 
 let win;
+let mainView = null;
 let config;
 let windowDeeplink = null;
+
+function broadcastConfigUpdate(nextConfig) {
+    if (win && !win.isDestroyed() && win.webContents && !win.webContents.isDestroyed()) {
+        win.webContents.send('config-update', nextConfig)
+    }
+}
+
+function syncMainViewBounds(targetWin = win, targetView = mainView) {
+    if (!targetWin || targetWin.isDestroyed() || !targetView || targetView.webContents.isDestroyed()) return;
+    const [ w, h ] = targetWin.getContentSize()
+    if (w > 0 && h > 0) {
+        targetView.setBounds({ x: 0, y: 0, width: w, height: h })
+    }
+}
+
+function attachStandardAccelerators(webContents) {
+    if (!webContents || webContents.isDestroyed()) return;
+
+    // Restore standard DevTools and Reload accelerators on BaseWindow (Electron #45386)
+    webContents.on('before-input-event', (event, input) => {
+        if (input.type !== 'keyDown' || input.isAutoRepeat || webContents.isDestroyed()) return;
+
+        const isMac = process.platform === 'darwin'
+        const key = (input.key || '').toLowerCase()
+        const isLatinLetter = /^[a-z]$/.test(key)
+        const isKeyI = key === 'i' || (!isLatinLetter && input.code === 'KeyI')
+        const isKeyR = key === 'r' || (!isLatinLetter && input.code === 'KeyR')
+
+        const toggleDevTools = (
+            (input.control && input.shift && !input.alt && !input.meta && isKeyI) ||
+            (isMac && input.meta && input.alt && !input.control && !input.shift && isKeyI)
+        )
+        if (toggleDevTools) {
+            event.preventDefault()
+            webContents.toggleDevTools()
+            return;
+        }
+
+        const primary = isMac ? (input.meta && !input.control) : (input.control && !input.meta)
+        if (primary && !input.alt && isKeyR) {
+            event.preventDefault()
+            if (input.shift) {
+                webContents.reloadIgnoringCache()
+            } else {
+                webContents.reload()
+            }
+        }
+    })
+}
 
 async function main() {
     if (argv['version']) {
@@ -75,7 +125,7 @@ async function main() {
         if (win.isMinimized()) win.restore()
         win.focus()
 
-        if (additionalData?.deeplink) {
+        if (additionalData?.deeplink && win.webContents && !win.webContents.isDestroyed()) {
             win.webContents.send('deeplink', additionalData.deeplink)
         }
     })
@@ -249,9 +299,7 @@ async function main() {
         configManager.update(newConfig)
         config = configManager.get()
 
-        if (win) {
-            win.webContents.send('config-update', config)
-        }
+        broadcastConfigUpdate(config)
 
         if ('auto_update' in newConfig) {
             updater.onPreferenceChanged()
@@ -273,8 +321,10 @@ async function main() {
         return runningOnSteam;
     })
 
-    electron.ipcMain.handle('reload', () => {
-        if (win) {
+    electron.ipcMain.handle('reload', (event) => {
+        if (event?.sender && !event.sender.isDestroyed()) {
+            event.sender.reload()
+        } else if (win && !win.isDestroyed() && win.webContents && !win.webContents.isDestroyed()) {
             win.webContents.reload()
         }
     })
@@ -314,7 +364,7 @@ async function main() {
     userstyles.startWatcher()
 
     electron.app.on('activate', () => {
-        if (electron.BrowserWindow.getAllWindows().length === 0) {
+        if (electron.BaseWindow.getAllWindows().length === 0) {
             windowDeeplink = null; //reopening from the dock shouldn't open the launch url again
             createWindow()
         }
@@ -325,6 +375,7 @@ async function createWindow() {
     let forcedFullscreen = argv['fullscreen'] || runningOnSteam;
     let fullscreen = forcedFullscreen || config.fullscreen || false;
     let noWindowDecs = argv['no-window-decorations'] || config.no_window_decorations || false;
+    let enableDevtools = !!argv['enable-devtools']
 
     let width = 1200;
     let height = 675;
@@ -343,29 +394,116 @@ async function createWindow() {
         height = Math.floor(parsed)
     }
 
-    win = new electron.BrowserWindow({
+    const webPreferences = {
+        nodeIntegration: false,
+        contextIsolation: false,
+        sandbox: false, //allows me to use node apis in preload, but doesn't allow youtube to do so (solely need node apis for requiring the modules)
+        nodeIntegrationInSubFrames: true, //since nodeIntegration is already false, it doesn't actually enable nodeIntegration in frames, but it does enable the preload script in frames which is needed for some weird edgecases where youtube may place the entirety of leanback in a frame
+        preload: path.join(__dirname, 'preload/index.js'),
+        spellcheck: false //no use for this here, downloads a file in background on linux (hunspell)
+    }
+
+    const currentWin = new electron.BaseWindow({
         width,
         height,
         backgroundColor: '#282828',
+        show: false,
         fullscreen, //this sometimes doesn't work for people, so it's repeated below
         fullscreenable: true, //explicitly enable fullscreen functionality on macOS
         titleBarStyle: noWindowDecs ? 'hidden' : 'default',
         frame: noWindowDecs ? false : true,
         icon: path.join(__dirname, '../assets/icon.png'),
-        webPreferences: {
-            nodeIntegration: false,
-            contextIsolation: false,
-            sandbox: false, //allows me to use node apis in preload, but doesn't allow youtube to do so (solely need node apis for requiring the modules)
-            nodeIntegrationInSubFrames: true, //since nodeIntegration is already false, it doesn't actually enable nodeIntegration in frames, but it does enable the preload script in frames which is needed for some weird edgecases where youtube may place the entirety of leanback in a frame
-            preload: path.join(__dirname, 'preload/index.js'),
-            spellcheck: false //no use for this here, downloads a file in background on linux (hunspell)
-        },
         title: 'VacuumTube'
     })
 
+    const currentView = new electron.WebContentsView({ webPreferences })
+    currentView.setBackgroundColor('#282828')
+    currentWin.contentView.addChildView(currentView)
+
+    win = currentWin;
+    mainView = currentView;
+
+    // Keep BrowserWindow-style accessors on win so userstyles/updater/helpers work seamlessly
+    Object.defineProperty(currentWin, 'webContents', {
+        get: () => currentView.webContents,
+        configurable: true
+    })
+    currentWin.loadURL = (...args) => currentView.webContents.loadURL(...args)
+
+    attachStandardAccelerators(currentView.webContents)
+
+    const updateLayout = () => syncMainViewBounds(currentWin, currentView)
+
+    currentWin.on('resize', updateLayout)
+    currentWin.on('maximize', updateLayout)
+    currentWin.on('unmaximize', updateLayout)
+    currentWin.on('restore', updateLayout)
+
+    //remember fullscreen preference
+    let hasEnteredFullscreen = false;
+    currentWin.on('enter-full-screen', () => {
+        hasEnteredFullscreen = true;
+        updateLayout()
+        if (forcedFullscreen || config.fullscreen === true) return;
+
+        configManager.update({ fullscreen: true })
+        config = configManager.get()
+        broadcastConfigUpdate(config)
+    })
+
+    currentWin.on('leave-full-screen', () => {
+        hasEnteredFullscreen = true;
+        updateLayout()
+        if (forcedFullscreen || config.fullscreen === false) return;
+
+        configManager.update({ fullscreen: false })
+        config = configManager.get()
+        broadcastConfigUpdate(config)
+    })
+
+    const closeWindowFromView = () => {
+        if (!currentWin.isDestroyed()) {
+            currentWin.close()
+        }
+    }
+    currentView.webContents.on('destroyed', closeWindowFromView)
+
+    currentWin.on('closed', () => {
+        if (!currentView.webContents.isDestroyed()) {
+            try {
+                currentView.webContents.close()
+            } catch {}
+        }
+        if (mainView === currentView) mainView = null;
+        if (win === currentWin) win = null;
+    })
+
+    //for the controller support and pause-on-blur to know whether or not the window itself is in focus
+    currentWin.addListener('focus', () => {
+        if (!currentView.webContents.isDestroyed()) {
+            currentView.webContents.send('focus')
+            if (!currentView.webContents.isDevToolsFocused?.()) {
+                currentView.webContents.focus()
+            }
+        }
+    })
+
+    currentWin.addListener('blur', () => {
+        if (!currentView.webContents.isDestroyed()) {
+            currentView.webContents.send('blur')
+        }
+    })
+
+    //keep window title as VacuumTube
+    currentView.webContents.on('page-title-updated', (e) => {
+        e.preventDefault()
+    })
+
+    updateLayout()
+
     // Ensure the *content* area (excluding OS window borders) stays 16:9 on all platforms.
-    const [ outerW, outerH ] = win.getSize()
-    const [ innerW, innerH ] = win.getContentSize()
+    const [ outerW, outerH ] = currentWin.getSize()
+    const [ innerW, innerH ] = currentWin.getContentSize()
     const extraWidth = outerW - innerW;
     const extraHeight = outerH - innerH;
 
@@ -376,86 +514,87 @@ async function createWindow() {
         // Custom resize handling for Windows where OS chrome breaks outer-ratio locking.
         // To keep this implementation simple, we'll prevent the user from resizing
         // the window on the wide side. It will automatically adjust the height.
-        win.on('will-resize', (event, newBounds) => {
+        currentWin.on('will-resize', (event, newBounds) => {
             event.preventDefault()
 
             const contentW = newBounds.width - extraWidth;
             const adjustedContentH = Math.round(contentW / TARGET_RATIO)
 
-            win.setBounds({
+            currentWin.setBounds({
                 width: newBounds.width,
                 height: adjustedContentH + extraHeight
             })
         })
 
-        win.setBounds({
+        currentWin.setBounds({
             width: outerW,
             height: Math.round((outerW - extraWidth) / TARGET_RATIO) + extraHeight
         })
     } else {
         // Built-in electron aspect ratio lock works fine elsewhere.
-        win.setAspectRatio(TARGET_RATIO)
+        currentWin.setAspectRatio(TARGET_RATIO)
     }
 
-    win.setMenuBarVisibility(false)
-    win.setAutoHideMenuBar(false)
+    currentWin.setMenuBarVisibility(false)
+    currentWin.setAutoHideMenuBar(false)
 
-    win.once('ready-to-show', () => {
-        win.setFullScreen(fullscreen)
-        win.setAlwaysOnTop(config.keep_on_top)
-        win.show()
-    })
+    const reapplyFullscreenIfNeeded = () => {
+        if (fullscreen && !hasEnteredFullscreen && !currentWin.isDestroyed() && !currentWin.isFullScreen()) {
+            currentWin.setFullScreen(true)
+            updateLayout()
+        }
+    }
+
+    const showWindow = () => {
+        if (currentWin.isDestroyed()) return;
+        currentWin.setFullScreen(fullscreen)
+        currentWin.setAlwaysOnTop(config.keep_on_top)
+        currentWin.show()
+        updateLayout()
+    }
+
+    if (fullscreen) {
+        // Some Linux WMs ignore fullscreen requests made before the window is mapped
+        currentWin.once('show', reapplyFullscreenIfNeeded)
+    }
 
     if (argv['debug-gpu']) {
         console.log('Loading chrome://gpu')
-        win.loadURL('chrome://gpu')
+        await currentWin.loadURL('chrome://gpu')
+        showWindow()
         return;
     }
 
-    if (argv['enable-devtools']) {
+    await currentWin.loadURL('about:blank') //the metadata override can only be applied once there's a page
+    if (currentWin.isDestroyed() || currentView.webContents.isDestroyed()) return;
+
+    showWindow()
+
+    if (enableDevtools) {
         console.log('Launching with developer tools enabled')
-        win.webContents.toggleDevTools()
+        currentView.webContents.toggleDevTools()
     }
 
-    await win.loadURL('about:blank') //the metadata override can only be applied once there's a page
-    await ua.applyToWebContents(win.webContents)
+    await ua.applyToWebContents(currentView.webContents)
+    if (currentWin.isDestroyed() || currentView.webContents.isDestroyed()) return;
+
+    if (fullscreen) {
+        currentView.webContents.once('did-finish-load', reapplyFullscreenIfNeeded)
+    }
 
     console.log(`Loading ${youtubeUrl}`)
-    win.loadURL(youtubeUrl, { userAgent: ua.userAgent })
-
-    //remember fullscreen preference
-    win.on('enter-full-screen', () => {
-        if (forcedFullscreen) return;
-
-        configManager.update({ fullscreen: true })
-        config = configManager.get()
-        win.webContents.send('config-update', config)
+    Promise.resolve(currentWin.loadURL(youtubeUrl, { userAgent: ua.userAgent })).catch((err) => {
+        if (!currentWin.isDestroyed()) {
+            console.error(`Failed to load ${youtubeUrl}`, err)
+        }
     })
 
-    win.on('leave-full-screen', () => {
-        if (forcedFullscreen) return;
-
-        configManager.update({ fullscreen: false })
-        config = configManager.get()
-        win.webContents.send('config-update', config)
-    })
-
-    win.on('closed', () => {
-        win = null;
-    })
-
-    //for the controller support to know whether or not the window itself is in focus
-    win.addListener('focus', () => {
-        win.webContents.send('focus')
-    })
-
-    win.addListener('blur', () => {
-        win.webContents.send('blur')
-    })
-
-    //keep window title as VacuumTube
-    win.on('page-title-updated', (e) => {
-        e.preventDefault()
+    currentView.webContents.once('dom-ready', () => {
+        if (currentWin.isDestroyed()) return;
+        updateLayout()
+        if (!enableDevtools && !currentView.webContents.isDestroyed()) {
+            currentView.webContents.focus()
+        }
     })
 }
 
