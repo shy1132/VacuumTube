@@ -40,6 +40,7 @@ const permissions = require('./permissions.js')
 const updater = require('./updater.js')
 const userstyles = require('./userstyles.js')
 const ua = require('./ua.js')
+const pip = require('./pip')
 
 //code
 const youtubeUrl = 'https://www.youtube.com/tv'
@@ -47,6 +48,7 @@ const runningOnSteam = process.env.SteamOS === '1' && process.env.SteamGamepadUI
 
 let win;
 let mainView = null;
+let pipController = null;
 let config;
 let windowDeeplink = null;
 
@@ -54,14 +56,7 @@ function broadcastConfigUpdate(nextConfig) {
     if (win && !win.isDestroyed() && win.webContents && !win.webContents.isDestroyed()) {
         win.webContents.send('config-update', nextConfig)
     }
-}
-
-function syncMainViewBounds(targetWin = win, targetView = mainView) {
-    if (!targetWin || targetWin.isDestroyed() || !targetView || targetView.webContents.isDestroyed()) return;
-    const [ w, h ] = targetWin.getContentSize()
-    if (w > 0 && h > 0) {
-        targetView.setBounds({ x: 0, y: 0, width: w, height: h })
-    }
+    pipController?.broadcastConfig(nextConfig)
 }
 
 function attachStandardAccelerators(webContents) {
@@ -126,6 +121,7 @@ async function main() {
         win.focus()
 
         if (additionalData?.deeplink && win.webContents && !win.webContents.isDestroyed()) {
+            pipController?.exit({ stopPlayback: false })
             win.webContents.send('deeplink', additionalData.deeplink)
         }
     })
@@ -329,6 +325,8 @@ async function main() {
         }
     })
 
+    pip.registerPipIpc(electron.ipcMain, () => pipController)
+
     electron.ipcMain.handle('set-fullscreen', (e, value) => {
         if (win) {
             win.setFullScreen(value)
@@ -341,7 +339,8 @@ async function main() {
         }
     })
 
-    electron.ipcMain.handle('get-deeplink', () => {
+    electron.ipcMain.handle('get-deeplink', (event) => {
+        if (!mainView || event.sender !== mainView.webContents) return null;
         return windowDeeplink;
     })
 
@@ -432,7 +431,24 @@ async function createWindow() {
 
     attachStandardAccelerators(currentView.webContents)
 
-    const updateLayout = () => syncMainViewBounds(currentWin, currentView)
+    const currentPip = pip.createPipController({
+        electron,
+        win: currentWin,
+        mainView: currentView,
+        getConfig: () => config,
+        updateConfig: (partial) => {
+            configManager.update(partial)
+            config = configManager.get()
+            broadcastConfigUpdate(config)
+        },
+        ua,
+        youtubeUrl,
+        webPreferences,
+        attachAccelerators: attachStandardAccelerators
+    })
+    pipController = currentPip;
+
+    const updateLayout = () => currentPip.updateLayout()
 
     currentWin.on('resize', updateLayout)
     currentWin.on('maximize', updateLayout)
@@ -469,6 +485,8 @@ async function createWindow() {
     currentView.webContents.on('destroyed', closeWindowFromView)
 
     currentWin.on('closed', () => {
+        currentPip.destroy()
+        if (pipController === currentPip) pipController = null;
         if (!currentView.webContents.isDestroyed()) {
             try {
                 currentView.webContents.close()
@@ -480,18 +498,12 @@ async function createWindow() {
 
     //for the controller support and pause-on-blur to know whether or not the window itself is in focus
     currentWin.addListener('focus', () => {
-        if (!currentView.webContents.isDestroyed()) {
-            currentView.webContents.send('focus')
-            if (!currentView.webContents.isDevToolsFocused?.()) {
-                currentView.webContents.focus()
-            }
-        }
+        currentPip.notifyWindowFocus(true)
+        currentPip.focusActiveView()
     })
 
     currentWin.addListener('blur', () => {
-        if (!currentView.webContents.isDestroyed()) {
-            currentView.webContents.send('blur')
-        }
+        currentPip.notifyWindowFocus(false)
     })
 
     //keep window title as VacuumTube
@@ -592,8 +604,8 @@ async function createWindow() {
     currentView.webContents.once('dom-ready', () => {
         if (currentWin.isDestroyed()) return;
         updateLayout()
-        if (!enableDevtools && !currentView.webContents.isDestroyed()) {
-            currentView.webContents.focus()
+        if (!enableDevtools) {
+            currentPip.focusActiveView()
         }
     })
 }

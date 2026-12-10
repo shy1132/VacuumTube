@@ -1,0 +1,190 @@
+/* Clean corner Picture-in-Picture styling applied to mainView only while PiP is active */
+html.vt-pip-active,
+html.vt-pip-active body {
+    overflow: hidden !important;
+    background: #000 !important;
+    cursor: pointer !important;
+}
+
+html.vt-pip-active video.html5-main-video,
+html.vt-pip-active .html5-video-container,
+html.vt-pip-active .html5-video-player,
+html.vt-pip-active ytlr-player,
+html.vt-pip-active ytlr-watch-default {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    background: #000 !important;
+}
+
+html.vt-pip-active video.html5-main-video {
+    object-fit: contain !important;
+    left: 0 !important;
+    top: 0 !important;
+}
+
+/* Hide YouTube TV HUD controls, metadata, scrims, Shorts overlays, and touch overlay while in PiP */
+html.vt-pip-active ytlr-watch-metadata,
+html.vt-pip-active ytlr-transport-controls-renderer,
+html.vt-pip-active ytlr-player-overlay-renderer,
+html.vt-pip-active ytlr-player-microformat-renderer,
+html.vt-pip-active ytlr-endscreen-renderer,
+html.vt-pip-active ytlr-overlay-panel,
+html.vt-pip-active ytlr-popup-container,
+html.vt-pip-active ytlr-guide-response,
+html.vt-pip-active ytlr-reel-player-overlay-renderer,
+html.vt-pip-active ytlr-shorts-player-overlay-renderer,
+html.vt-pip-active ytlr-shorts-metadata-renderer,
+html.vt-pip-active ytlr-shorts-action-bar-renderer,
+html.vt-pip-active ytlr-shorts-player-controls-renderer,
+html.vt-pip-active ytlr-reel-player-header-renderer,
+html.vt-pip-active ytlr-pivot-button-renderer,
+html.vt-pip-active ytlr-engagement-panel-section-list-renderer,
+html.vt-pip-active .ytlr-watch-default__scrim,
+html.vt-pip-active .ytlr-watch-default__overlay,
+html.vt-pip-active .ytp-chrome-top,
+html.vt-pip-active .ytp-chrome-bottom,
+html.vt-pip-active .ytp-gradient-top,
+html.vt-pip-active .ytp-gradient-bottom,
+html.vt-pip-active #vt-settings-overlay-root,
+html.vt-pip-active #vt-touch-overlay {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+html.vt-pip-active #vt-touch-overlay {
+    display: none !important;
+}
+
+/* Scale VacuumTube volume indicator neatly inside the shrunken PiP viewport */
+html.vt-pip-active #vt-volume-indicator {
+    bottom: 12px;
+    transform: translateX(-50%) scale(0.72);
+    transform-origin: bottom center;
+}
+
+/* Crisp floating border on the corner PiP view */
+html.vt-pip-active::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2147483645;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.28);
+}
+
+html.vt-pip-active.vt-pip-rounded::after {
+    border-radius: 14px;
+}
+
+/* On-video PiP controls overlay (visible on mouse hover or briefly on enter) */
+#vt-pip-controls {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    pointer-events: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0) 38%,
+        rgba(0, 0, 0, 0) 62%,
+        rgba(0, 0, 0, 0.72) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    font-family: Roboto, Arial, sans-serif;
+}
+
+html.vt-pip-active #vt-pip-controls {
+    display: flex;
+}
+
+html.vt-pip-active:hover #vt-pip-controls,
+html.vt-pip-active #vt-pip-controls.vt-pip-controls-visible {
+    opacity: 1;
+}
+
+.vt-pip-controls-top {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.vt-pip-controls-bottom {
+    display: flex;
+    justify-content: center;
+}
+
+.vt-pip-btn {
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(15, 15, 15, 0.78);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.12s ease;
+}
+
+html.vt-pip-active:hover #vt-pip-controls .vt-pip-btn,
+html.vt-pip-active #vt-pip-controls.vt-pip-controls-visible .vt-pip-btn {
+    pointer-events: auto;
+}
+
+.vt-pip-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+    transform: scale(1.04);
+}
+
+.vt-pip-expand-pill {
+    pointer-events: none;
+    background: rgba(15, 15, 15, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.94);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+/* Subtle top-center hint pill in browseView (never collides with any PiP corner) */
+#vt-pip-browse-hint {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2147483646;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(15, 15, 15, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.92);
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+#vt-pip-browse-hint.visible {
+    opacity: 1;
+}

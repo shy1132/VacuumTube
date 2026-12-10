@@ -214,6 +214,30 @@
                 "ultrawide": {
                     "title": "Ultrawide Support",
                     "description": "Expands the interface to fill ultrawide displays when in fullscreen. May look buggy and weird in some ways."
+                },
+                "pip": {
+                    "title": "Miniplayer (Picture-in-Picture)",
+                    "description": "Keep your video playing in a corner miniplayer while browsing YouTube TV. Press i (or Ctrl+Shift+P) to toggle, Shift+I (or Ctrl+Shift+M) to switch corners, and Ctrl+Shift+X to close.",
+                    "on_back_title": "Enter Miniplayer on Back",
+                    "on_back_description": "Pressing Back while a video is actively playing shrinks it into the corner miniplayer instead of stopping playback.",
+                    "corner_title": "Miniplayer Corner",
+                    "corner_description": "Choose which corner the floating miniplayer appears in.",
+                    "size_title": "Miniplayer Size",
+                    "size_description": "Width of the corner miniplayer as a percentage of the window.",
+                    "browse_hint": "PiP active · Select a video · Sidebar \"Return to video\" or Back to maximize",
+                    "no_video_toast": "Start a video first to use Miniplayer",
+                    "moved_toast": "Moved to {corner}",
+                    "corners": {
+                        "bottom-right": "Bottom Right",
+                        "top-right": "Top Right",
+                        "top-left": "Top Left",
+                        "bottom-left": "Bottom Left"
+                    },
+                    "expand_hint": "Sidebar \"Return to video\" · Back · Click to expand",
+                    "return_to_video": "Return to video",
+                    "expand_button": "Expand",
+                    "corner_button": "Corner",
+                    "pip_prefix": "PiP: "
                 }
             }
         },

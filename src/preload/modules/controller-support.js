@@ -8,6 +8,8 @@ const localeProvider = require('../util/localeProvider')
 const configManager = require('../config')
 const config = configManager.get()
 
+const IS_BROWSE_VIEW = process.argv.includes('--vt-browse-view')
+
 module.exports = async () => {
     const customKeyCodes = { //custom VacuumTube mappings
         32776: 16001,  //select -> vt volume down
@@ -16,10 +18,37 @@ module.exports = async () => {
     }
 
     let hasPressedAnyButton = false;
+    let activeForInput = !IS_BROWSE_VIEW;
+    let receivedPushState = false;
+    const heldKeyCodes = new Set()
+
+    const releaseHeldKeys = () => {
+        for (const keyCode of heldKeyCodes) {
+            simulateKeyUp(keyCode)
+        }
+        heldKeyCodes.clear()
+    }
+
+    const updateInputOwnership = (state) => {
+        const pipActive = !!state?.active
+        const nextActive = IS_BROWSE_VIEW ? pipActive : !pipActive;
+        if (activeForInput && !nextActive) {
+            releaseHeldKeys()
+        }
+        activeForInput = nextActive;
+    }
+
+    ipcRenderer.on('pip-state', (_event, state) => {
+        receivedPushState = true;
+        updateInputOwnership(state)
+    })
+    ipcRenderer.invoke('pip-get-state').then((state) => {
+        if (!receivedPushState) updateInputOwnership(state)
+    }).catch(() => {})
 
     const runningOnSteam = await ipcRenderer.invoke('is-steam')
 
-    if (runningOnSteam) {
+    if (runningOnSteam && !IS_BROWSE_VIEW) {
         setTimeout(async () => {
             if (!hasPressedAnyButton) {
                 await localeProvider.waitUntilAvailable()
@@ -31,20 +60,27 @@ module.exports = async () => {
     }
 
     controller.on('down', (e) => {
+        if (!activeForInput) return;
         hasPressedAnyButton = true;
-        simulateKeyDown(customKeyCodes[e.code] ?? e.code)
+        const keyCode = customKeyCodes[e.code] ?? e.code;
+        if (simulateKeyDown(keyCode)) {
+            heldKeyCodes.add(keyCode)
+        }
     })
 
     controller.on('up', (e) => {
-        simulateKeyUp(customKeyCodes[e.code] ?? e.code)
+        const keyCode = customKeyCodes[e.code] ?? e.code;
+        if (!heldKeyCodes.delete(keyCode)) return;
+        simulateKeyUp(keyCode)
     })
 
     function simulateKeyDown(keyCode) {
-        if (!config.controller_support) return;
+        if (!config.controller_support) return false;
 
         let event = new Event('keydown')
         event.keyCode = keyCode;
         document.dispatchEvent(event)
+        return true;
     }
 
     function simulateKeyUp(keyCode) {

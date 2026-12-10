@@ -11,7 +11,16 @@ function isShortcutKey(e) {
     return !isSettingsOpen();
 }
 
+function isPrimaryModifier(e, platform = process.platform) {
+    if (!e || e.altKey) return false;
+    if (platform === 'darwin') {
+        return !!(e.metaKey || e.ctrlKey) && !(e.metaKey && e.ctrlKey);
+    }
+    return !!e.ctrlKey && !e.metaKey;
+}
+
 module.exports = {
     isShortcutKey,
-    isSettingsOpen
+    isSettingsOpen,
+    isPrimaryModifier
 }

@@ -46,6 +46,10 @@ const defaults = { //mess
     music_mode: false, //whether or not music mode *itself* is enabled
     ultrawide_feature: false, //whether or not to expand the interface via css to fill ultrawide displays
     remaining_time_feature: false, //whether or not to show videos remaining playback time
+    pip_feature: false, //whether or not in-app picture-in-picture miniplayer is enabled
+    pip_on_back: true, //drop into corner PiP when pressing Back during active video playback
+    pip_corner: 'bottom-right', //which corner the PiP miniplayer sits in
+    pip_size: 30, //PiP miniplayer width as a percentage of window width (25-40)
     no_window_decorations: false, //whether or not to disable window decorations
     keep_on_top: false, //whether or not to keep window on top
     pause_on_blur: false, //whether or not to pause video when out of focus (such as tabbing out)
