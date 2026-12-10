@@ -58,7 +58,8 @@ const defaults = { //mess
     auto_update: true, //whether or not to download and install updates automatically (only on installs that support it)
     screensaver_enabled: false, //whether or not to enable the inactivity dimmer screensaver
     screensaver_timeout: 5, //inactivity time in minutes before dimming
-    screensaver_dim_percentage: 75 //percentage to dim the screen (e.g. 75 = 75% dark)
+    screensaver_dim_percentage: 75, //percentage to dim the screen (e.g. 75 = 75% dark)
+    scale: 100 //scale factor for YouTube UI dimensions
 }
 
 function init(overrides = {}) {

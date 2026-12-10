@@ -31,6 +31,12 @@
             "title": "Hapus Resolusi Super",
             "description": "Hapus pilihan kualitas \"Resolusi super\" (pembesaran AI) dari video beresolusi rendah"
         },
+        "scale": {
+            "title": "Skala Antarmuka",
+            "description": "Sesuaikan ukuran elemen antarmuka YouTube. Halaman akan dimuat ulang saat Anda memilih skala.",
+            "current_label": "Skala saat ini",
+            "current": "saat ini"
+        },
         "hide_shorts": {
             "title": "Sembunyikan Shorts",
             "description": "Sembunyikan Shorts YouTube dari halaman utama"
