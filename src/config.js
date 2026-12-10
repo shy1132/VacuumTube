@@ -55,7 +55,8 @@ const defaults = { //mess
     touch_overlay: true, //whether or not to enable the touch overlay interface when touch is detected
     controller_support: true, //whether or not to enable game controller support
     device_discoverability: true, //whether or not to enable DIAL support
-    auto_update: true //whether or not to download and install updates automatically (only on installs that support it)
+    auto_update: true, //whether or not to download and install updates automatically (only on installs that support it)
+    scale: 100, //scale factor for YouTube UI dimensions
 }
 
 function init(overrides = {}) {

@@ -5,7 +5,7 @@ const fs = require('fs')
 const { parseArgs } = require('util')
 const stringArgv = require('string-argv')
 const package = require('../package.json')
-
+const protocols = require('./protocols')
 const { appId } = require('./constants.js')
 
 const commandLineOptions = {
@@ -151,6 +151,9 @@ async function main() {
 
     await electron.app.whenReady()
 
+    protocols.registerAll()
+    protocols.setup()
+
     permissions.setup({ appId })
 
     //general request modification
@@ -276,6 +279,13 @@ async function main() {
     electron.ipcMain.handle('reload', () => {
         if (win) {
             win.webContents.reload()
+        }
+    })
+
+    //a normal reload can serve youtube's js from the http cache without asking the scale protocol handler, so scale changes need this
+    electron.ipcMain.handle('reload-ignoring-cache', () => {
+        if (win) {
+            win.webContents.reloadIgnoringCache()
         }
     })
 

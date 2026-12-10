@@ -110,6 +110,12 @@
             "title": "Super Resolution entfernen",
             "description": "Entfernt „Super Resolution“-Qualitäten (KI-hochskaliert) aus Videos niedriger Qualität"
         },
+        "scale": {
+            "title": "Skalierung der Oberfläche",
+            "description": "Passt die Größe der YouTube-Oberflächenelemente an. Die Seite wird neu geladen, wenn du eine Skalierung auswählst",
+            "current_label": "Aktuelle Skalierung",
+            "current": "aktuell"
+        },
         "hide_shorts": {
             "title": "Shorts ausblenden",
             "description": "Blendet YouTube Shorts auf der Startseite aus"

@@ -13,6 +13,7 @@ const pages = [
     require('./sponsorblock'),
     require('./h264ify'),
     require('./guide-tabs'),
+    require('./scale'),
     require('./userstyles'),
     require('./features'),
     require('./mac-permissions')

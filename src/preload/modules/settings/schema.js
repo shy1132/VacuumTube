@@ -88,6 +88,11 @@ module.exports = (locale) => [
                 rows: [
                     { type: 'toggle', key: 'hide_shorts' },
                     {
+                        type: 'link', page: 'scale',
+                        title: locale.scale.title, description: locale.scale.description,
+                        summary: (config) => `${config.scale}%`
+                    },
+                    {
                         type: 'link', page: 'guide_tabs',
                         title: locale.guide_tabs.title,
                         summary: (config) => ratio(locale, GUIDE_TABS.filter((tab) => !(config.disabled_tabs || []).includes(tab)).length, GUIDE_TABS.length)
