@@ -56,7 +56,10 @@ const defaults = { //mess
     controller_support: true, //whether or not to enable game controller support
     device_discoverability: true, //whether or not to enable DIAL support
     auto_update: true, //whether or not to download and install updates automatically (only on installs that support it)
-    scale: 100, //scale factor for YouTube UI dimensions
+    screensaver_enabled: false, //whether or not to enable the inactivity dimmer screensaver
+    screensaver_timeout: 5, //inactivity time in minutes before dimming
+    screensaver_dim_percentage: 75, //percentage to dim the screen (e.g. 75 = 75% dark)
+    scale: 100 //scale factor for YouTube UI dimensions
 }
 
 function init(overrides = {}) {

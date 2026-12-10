@@ -28,15 +28,11 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="2.0.2" date="2026-11-xx" type="stable">
+    <release version="2.1.2" date="2026-11-xx" type="stable">
       <description>
-        <p>v2.0.2</p>
+        <p>v2.1.2</p>
         <ul>
-          <li>Added 'Default Guest Mode' setting</li>
-          <li>Updated German translation</li>
-          <li>Fixed changing playback speed limiting quality to 480p</li>
-          <li>Fixed caption fonts being incorrect or missing</li>
-          <li>Changed default speed control toggle key from S to P</li>
+          <li>Added Spanish translation</li>
         </ul>
       </description>
     </release>
