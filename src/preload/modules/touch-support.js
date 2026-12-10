@@ -60,6 +60,7 @@ module.exports = () => {
 
         let zIndex = 999;
         let controls = document.createElement('div')
+        controls.id = 'vt-touch-overlay'
 
         let bottomLeft = document.createElement('div')
         bottomLeft.style.position = 'absolute'
@@ -149,13 +150,13 @@ module.exports = () => {
 
         setInterval(() => {
             if (!visible) return;
-            if ((Date.now() - lastTouch) >= 3000 || !config.touch_overlay) {
+            if ((Date.now() - lastTouch) >= 3000 || !config.touch_overlay || document.documentElement.classList.contains('vt-pip-active')) {
                 hide()
             }
         }, 20)
 
         window.addEventListener('pointerdown', (e) => {
-            if (e.pointerType !== 'touch' || !config.touch_overlay) return;
+            if (e.pointerType !== 'touch' || !config.touch_overlay || document.documentElement.classList.contains('vt-pip-active')) return;
 
             lastTouch = Date.now()
 

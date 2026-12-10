@@ -105,7 +105,7 @@ VacuumTube has some settings that you can change, which are located in the YouTu
 - Screensaver Dimmer
   - Dims the screen after a period of inactivity when menus are idle or video is paused
 - Features
-  - Contains extra experimental features that add extra functionality: **Music Mode**, **Show Remaining Time**, **Ultrawide Support**
+  - Contains extra experimental features that add extra functionality: **Music Mode**, **Show Remaining Time**, **Ultrawide Support**, **Miniplayer (Picture-in-Picture)**
 - Custom CSS (Userstyles)
   - Enables injection of custom CSS styles. See the section below for more information
 - Touch Overlay
@@ -143,6 +143,14 @@ VacuumTube exposes a few extra input mappings for actions that may be desired on
   - Decrease playback speed
 - `C`
   - Toggle captions
+- `I` or `Ctrl+Shift+P`
+  - Toggle Miniplayer (Picture-in-Picture) when enabled
+- `Shift+I` or `Ctrl+Shift+M`
+  - Cycle Miniplayer corner
+- `Ctrl+Shift+X`
+  - Close Miniplayer and stop playback
+- `Back` (while playing)
+  - Enter Miniplayer when Enter Miniplayer on Back is enabled
 
 ## Custom CSS (Userstyles)
 
