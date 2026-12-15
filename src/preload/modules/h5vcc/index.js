@@ -2,8 +2,23 @@ const { ipcRenderer } = require('electron')
 const http = require('./dial/http')
 const DialServer = require('./dial/server')
 const discover = require('./dial/discover')
+const tabs = require('../../util/tabs')
 const configManager = require('../../config')
 const config = configManager.get()
+
+function getDefaultTabLink() {
+    let existingTabs = tabs.ids;
+    let disabledTabs = new Set(config.disabled_tabs)
+    let availableTabs = existingTabs.filter(t => !disabledTabs.has(t))
+
+    let defaultTab = availableTabs.includes('home') ? 'home' : availableTabs.find(t => tabs.browseIds[t])
+    if (!defaultTab) {
+        defaultTab = 'home'
+    }
+
+    let browseId = tabs.browseIds[defaultTab]
+    return browseId ? `https://www.youtube.com/tv?c=${browseId}` : null;
+}
 
 function getMaxResolution() {
     let resolutions = [ '256x144', '426x240', '640x360', '854x480', '1280x720', '1920x1080', '2560x1440', '3840x2160', '7680x4320' ]
@@ -81,13 +96,12 @@ function createOnDeepLink() {
 }
 
 module.exports = () => {
-    const initialDeepLink = ipcRenderer.sendSync('get-deeplink')
     const maxResolution = getMaxResolution()
 
     window.h5vcc = {
         dial: { DialServer },
         runtime: {
-            initialDeepLink,
+            initialDeepLink: ipcRenderer.sendSync('get-deeplink') ?? getDefaultTabLink(),
             onDeepLink: createOnDeepLink()
         },
         system: {

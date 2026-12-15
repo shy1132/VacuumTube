@@ -48,8 +48,8 @@ module.exports = {
     resolveCommand: (command) => {
         if (globalResolveCommand) return globalResolveCommand(command);
 
-        functions.waitForCondition(() => globalResolveCommand)
-        .then(() => globalResolveCommand(command))
+        return functions.waitForCondition(() => globalResolveCommand)
+        .then(() => globalResolveCommand(command));
     },
     addInputModifier,
     addOutputModifier

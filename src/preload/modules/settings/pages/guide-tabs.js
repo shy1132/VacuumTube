@@ -1,17 +1,17 @@
 const configManager = require('../../../config')
-const GUIDE_TABS = [ 'search', 'shorts', 'subscriptions', 'library', 'gaming', 'music', 'news', 'podcasts', 'movies_and_tv', 'live', 'sports' ]
+const tabs = require('../../../util/tabs')
 
 module.exports = {
     id: 'guide_tabs',
-    GUIDE_TABS,
+    GUIDE_TABS: tabs.ids,
 
     title: (locale) => locale.guide_tabs.title,
     description: (locale) => locale.guide_tabs.description,
 
-    rows: (config, locale) => GUIDE_TABS.map((name) => ({
+    rows: (config, locale) => tabs.ids.map((name) => ({
         type: 'toggle',
         id: `guide-tab-${name}`,
-        title: locale.guide_tabs.tabs?.[name] || name,
+        title: locale.guide_tabs.tabs[name],
         get: (config) => !(config.disabled_tabs || []).includes(name),
         set: (on, config) => {
             const disabled = (config.disabled_tabs || []).filter((tab) => tab !== name)

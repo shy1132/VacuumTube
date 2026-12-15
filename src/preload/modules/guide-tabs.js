@@ -1,22 +1,16 @@
 //toggle guide tabs
 
 const xhrModifiers = require('../util/xhrModifiers')
+const tabs = require('../util/tabs')
 const configManager = require('../config')
 const config = configManager.get()
 
-const map = {
-    'SEARCH': 'search',
-    //'WHAT_TO_WATCH': 'home', //disabling this breaks stuff because it tries to default to the home tab
-    'YOUTUBE_SHORTS_FILL_24': 'shorts',
-    'SUBSCRIPTIONS': 'subscriptions',
-    'TAB_LIBRARY': 'library',
-    'GAMING': 'gaming',
-    'YOUTUBE_MUSIC': 'music',
-    'NEWS': 'news',
-    'BROADCAST': 'podcasts',
-    'CLAPPERBOARD': 'movies_and_tv',
-    'LIVE': 'live',
-    'TROPHY': 'sports'
+function getTab(item) {
+    let endpoint = item?.guideEntryRenderer?.navigationEndpoint;
+    if (endpoint?.searchEndpoint) return 'search';
+    if (endpoint?.reelWatchEndpoint) return 'shorts';
+
+    return tabs.byBrowseId[endpoint?.browseEndpoint?.browseId];
 }
 
 module.exports = () => {
@@ -24,13 +18,15 @@ module.exports = () => {
     if (disabledTabs.size === 0) return;
 
     xhrModifiers.addResponseModifier(async (url, text) => {
-        if (!url.startsWith('/youtubei/v1/guide')) return;
+        if (new URL(url, location.origin).pathname !== '/youtubei/v1/guide') return;
 
         let json = JSON.parse(text)
-        let section = json.items[json.items.length - 1]
 
-        if (section.guideSectionRenderer?.items) {
-            section.guideSectionRenderer.items = section.guideSectionRenderer.items.filter(i => !disabledTabs.has(map[i.guideEntryRenderer?.icon?.iconType]))
+        for (let section of json.items ?? []) {
+            let items = section.guideSectionRenderer?.items;
+            if (!items) continue;
+
+            section.guideSectionRenderer.items = items.filter(i => !disabledTabs.has(getTab(i)))
         }
 
         return JSON.stringify(json);

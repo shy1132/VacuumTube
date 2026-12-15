@@ -116,9 +116,10 @@
         },
         "guide_tabs": {
             "title": "Guide Tabs",
-            "description": "Choose which sidebar guide tabs are shown. Turn a tab off to hide it. Relaunch after changing",
+            "description": "Choose which sidebar guide tabs are shown. It's recommended to keep Home enabled. Relaunch after changing",
             "tabs": {
                 "search": "Search",
+                "home": "Home",
                 "shorts": "Shorts",
                 "subscriptions": "Subscriptions",
                 "library": "Library",
