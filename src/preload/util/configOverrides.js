@@ -23,6 +23,15 @@ function overrideEnv(key, value) {
     history.replaceState(null, '', newUrl)
 }
 
+function removeEnv(key) {
+    let params = new URLSearchParams(window.location.search)
+    if (!params.has(key)) return;
+
+    params.delete(key)
+    let query = params.toString()
+    history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''))
+}
+
 function applyOverrides(target, overrides) {
     for (let override of overrides) {
         try {
@@ -67,6 +76,7 @@ Object.defineProperty(window, 'ytcfg', {
 
 module.exports = {
     overrideEnv,
+    removeEnv,
     ytcfgOverrides,
     environmentOverrides
 }

@@ -7,10 +7,8 @@ module.exports = () => {
     let config = configManager.get()
 
     if (config.low_memory_mode) {
-        configOverrides.environmentOverrides.push({
-            feature_switches: {
-                enable_memory_saving_mode: true
-            }
-        })
+        configOverrides.overrideEnv('env_isLimitedMemory', 'true')
+    } else {
+        configOverrides.removeEnv('env_isLimitedMemory')
     }
 }
