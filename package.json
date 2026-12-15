@@ -143,11 +143,11 @@
         }
     },
     "devDependencies": {
-        "electron": "^45.3.2",
-        "electron-builder": "^26.17.0"
+        "electron": "^45.7.0",
+        "electron-builder": "^26.18.0"
     },
     "dependencies": {
-        "chokidar": "^6.0.0",
+        "chokidar": "^6.0.1",
         "electron-updater": "^6.8.11",
         "string-argv": "^0.3.2"
     }
