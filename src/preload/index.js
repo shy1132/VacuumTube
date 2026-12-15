@@ -19,14 +19,18 @@ if (location.host === 'www.youtube.com' && location.pathname === '/tv') {
             continue;
         }
 
-        modules.push(require(modulePath))
+        modules.push({ name: file.name, run: require(modulePath) })
     }
 
     for (let module of modules) {
         try {
-            module()
+            let result = module.run()
+            if (result instanceof Promise) {
+                result
+                .catch((err) => console.error(`module ${module.name} experienced failure while loading`, err))
+            }
         } catch (err) {
-            console.error('a module experienced failure while loading', err)
+            console.error(`module ${module.name} experienced failure while loading`, err)
         }
     }
 

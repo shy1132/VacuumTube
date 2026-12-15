@@ -80,8 +80,8 @@ function createOnDeepLink() {
     };
 }
 
-module.exports = async () => {
-    const initialDeepLink = await ipcRenderer.invoke('get-deeplink')
+module.exports = () => {
+    const initialDeepLink = ipcRenderer.sendSync('get-deeplink')
     const maxResolution = getMaxResolution()
 
     window.h5vcc = {
@@ -93,7 +93,9 @@ module.exports = async () => {
         system: {
             getVideoContainerSizeOverride: () => { //unlock high res
                 return config.unlock_resolution ? '7680x4320' : maxResolution;
-            }
+            },
+            userOnExitStrategy: 0,
+            exit: () => window.close()
         }
     }
 

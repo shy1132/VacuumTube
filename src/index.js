@@ -292,13 +292,13 @@ async function main() {
         }
     })
 
-    electron.ipcMain.handle('get-deeplink', () => {
-        return windowDeeplink;
-    })
-
     electron.ipcMain.handle('relaunch-app', () => {
         electron.app.relaunch()
         electron.app.quit()
+    })
+
+    electron.ipcMain.on('get-deeplink', (event) => {
+        event.returnValue = windowDeeplink;
     })
 
     userstyles.setup({ userData, getWindow: () => win })
