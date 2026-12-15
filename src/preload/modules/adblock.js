@@ -5,42 +5,42 @@ const xhrModifiers = require('../util/xhrModifiers')
 const configManager = require('../config')
 const config = configManager.get()
 
+const feedPaths = [ '/youtubei/v1/browse', '/youtubei/v1/search', '/youtubei/v1/next' ]
+
+function isAd(item) {
+    return !!(
+        item?.adSlotRenderer ||
+        item?.promoShelfRenderer ||
+        item?.shelfRenderer?.tvhtml5Metadata?.hideLogo || //only appears on premium upsells
+        item?.tileRenderer?.contentType === 'TILE_CONTENT_TYPE_VIDEO_AD'
+    );
+}
+
+function removeAds(node) {
+    if (Array.isArray(node)) {
+        for (let i = node.length - 1; i >= 0; i--) {
+            if (isAd(node[i])) {
+                node.splice(i, 1)
+            } else {
+                removeAds(node[i])
+            }
+        }
+    } else if (node && typeof node === 'object') {
+        for (let key in node) {
+            removeAds(node[key])
+        }
+    }
+}
+
 module.exports = () => {
     xhrModifiers.addResponseModifier((url, text) => {
         if (!config.adblock) return;
 
-        if (
-            !url.startsWith('/youtubei/v1/browse') &&
-            !url.startsWith('/youtubei/v1/search')
-        ) {
-            return;
-        }
+        let pathname = new URL(url, location.origin).pathname;
+        if (!feedPaths.includes(pathname)) return;
 
         let json = JSON.parse(text)
-
-        if (url.startsWith('/youtubei/v1/browse')) { //home feed ads (and giant banner ad that sometimes appears) (thank god ads only appear in home feed, go look at dearrow.js)
-            let homeFeed = json.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.content?.sectionListRenderer;
-            if (!homeFeed || !homeFeed.contents) return;
-
-            homeFeed.contents = homeFeed.contents.filter(r => !r.adSlotRenderer && !r.promoShelfRenderer && !r.shelfRenderer?.tvhtml5Metadata?.hideLogo/*only appears on premium upsells*/)
-
-            for (let feed of homeFeed.contents) {
-                let horizontal = feed?.shelfRenderer?.content?.horizontalListRenderer;
-                if (!horizontal?.items) continue;
-
-                horizontal.items = horizontal.items.filter(i => !i.adSlotRenderer)
-            }
-        } else if (url.startsWith('/youtubei/v1/search')) { //search feed ads
-            let searchFeed = json.contents?.sectionListRenderer;
-            if (!searchFeed || !searchFeed.contents) return;
-
-            for (let feed of searchFeed.contents) {
-                let horizontal = feed?.shelfRenderer?.content?.horizontalListRenderer;
-                if (!horizontal?.items) continue;
-
-                horizontal.items = horizontal.items.filter(i => !i.adSlotRenderer)
-            }
-        }
+        removeAds(json)
 
         return JSON.stringify(json);
     })
@@ -49,12 +49,10 @@ module.exports = () => {
     jsonMod.addModifier((json) => {
         if (!config.adblock) return json;
 
-        if (json?.adPlacements) {
-            json.adPlacements = []
-        }
-
-        if (json?.adSlots) {
-            json.adSlots = []
+        for (let key of [ 'adPlacements', 'adSlots', 'playerAds' ]) {
+            if (json[key]) {
+                json[key] = []
+            }
         }
 
         return json;
@@ -64,8 +62,11 @@ module.exports = () => {
     jsonMod.addModifier((json) => {
         if (!config.adblock) return json;
 
-        if (json?.entries && Array.isArray(json.entries)) {
-            json.entries = json.entries.filter(e => !e?.command?.reelWatchEndpoint?.adClientParams?.isAd)
+        if (Array.isArray(json?.entries)) {
+            json.entries = json.entries.filter((e) => {
+                let reel = e?.command?.reelWatchEndpoint;
+                return !reel?.adClientParams?.isAd && reel?.videoType !== 'REEL_VIDEO_TYPE_AD';
+            })
         }
 
         return json;
