@@ -110,6 +110,12 @@
             "title": "Quitar superresolución",
             "description": "Quita las calidades «Superresolución» (escaladas con IA) de los vídeos de baja calidad"
         },
+        "scale": {
+            "title": "Escala de la interfaz",
+            "description": "Ajusta el tamaño de los elementos de la interfaz de YouTube. La página se recarga al elegir una escala",
+            "current_label": "Escala actual",
+            "current": "actual"
+        },
         "hide_shorts": {
             "title": "Ocultar Shorts",
             "description": "Oculta los Shorts de YouTube de la página principal"

@@ -16,6 +16,12 @@
             "title": "Vratite donji palac",
             "description": "Koristi YouTube API za vraćanje palca prema dolje (returnyoutubedislike.com) za ponovno dodavanje oznake 'nesviđa mi se' na YouTube. Usporava učitavanje videozapisa jer mora dohvaćati informacije s poslužitelja"
         },
+        "scale": {
+            "title": "Skaliranje Sučelja",
+            "description": "Prilagođava veličinu elemenata YouTube sučelja. Stranica se ponovno učitava kada odaberete skaliranje",
+            "current_label": "Trenutačno skaliranje",
+            "current": "trenutačno"
+        },
         "hardware_decoding": {
             "title": "Hardversko Dekodiranje",
             "description": "Koristi vašu grafičku karticu za dekodiranje videa kada je to moguće. Onemogućavanje ove opcije može riješiti probleme s reprodukcijom, ali može uzrokovati kašnjenje ovisno o vašem procesoru. Ponovno pokrenite nakon prebacivanja."
