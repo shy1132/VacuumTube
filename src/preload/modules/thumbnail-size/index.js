@@ -5,14 +5,27 @@ const { ipcRenderer } = require('electron')
 const configManager = require('../../config')
 const css = require('../../util/css')
 const thumbnailSize = require('../../../thumbnail-size')
+const createLists = require('./lists')
 
 const stylesheet = fs.readFileSync(path.join(__dirname, 'style.css'), 'utf-8')
 
 module.exports = () => {
     let current;
     let observer;
+    let frame = null;
     const sections = new Set()
     const selector = 'ytlr-tv-browse-renderer ytlr-section-list-renderer';
+    const lists = createLists(() => current / 100, scheduleLists)
+
+    function scheduleLists() {
+        if (current === thumbnailSize.DEFAULT || frame !== null) return;
+        frame = requestAnimationFrame(() => {
+            frame = null;
+            for (const section of sections) lists.update(section)
+            lists.prune()
+        })
+    }
+    window.addEventListener('resize', scheduleLists)
 
     //Keep the height Leanback assigns to each vertical viewport before zoom.
     //Channel headers and other browsing pages need different amounts of space.
@@ -45,6 +58,9 @@ module.exports = () => {
         current = size;
 
         if (size === thumbnailSize.DEFAULT) {
+            if (frame !== null) cancelAnimationFrame(frame)
+            frame = null;
+            lists.clear()
             observer?.disconnect()
             observer = null;
             for (const section of sections) {
@@ -56,15 +72,19 @@ module.exports = () => {
         } else {
             if (!observer) {
                 observer = new MutationObserver((mutations) => {
+                    let refreshLists = false;
                     for (const mutation of mutations) {
                         if (mutation.type === 'attributes') {
                             const section = mutation.target.parentElement;
                             if (mutation.target.matches('yt-virtual-list') && section?.matches(selector)) updateViewport(section)
+                            if (mutation.target.closest?.(selector)) refreshLists = true;
                         } else {
                             if (mutation.target.matches?.(selector)) updateViewport(mutation.target)
                             mutation.addedNodes.forEach(scan)
+                            refreshLists = true;
                         }
                     }
+                    if (refreshLists) scheduleLists()
                     for (const section of sections) {
                         if (!section.isConnected) sections.delete(section)
                     }
@@ -73,6 +93,7 @@ module.exports = () => {
                 scan(document)
             }
             css.inject('thumbnail-size', stylesheet.replaceAll('SCALE', String(size / 100)))
+            scheduleLists()
         }
     }
 
