@@ -404,7 +404,12 @@ styles the frame and the generic row types from render.js only
     margin: 0;
     accent-color: var(--vt-text);
     cursor: pointer;
-    touch-action: pan-x;
+    touch-action: none;
+}
+
+.vt-range::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
 }
 
 .vt-range-control .vt-row-value {

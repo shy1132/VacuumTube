@@ -68,7 +68,16 @@ app.whenReady().then(async () => {
     await win.loadURL(`data:text/html;base64,${Buffer.from(fixture).toString('base64')}`)
     await run(`window.ytcfg = { data_: { HL: 'en', INNERTUBE_CLIENT_NAME: 'TVHTML5' } };
         require(${JSON.stringify(path.join(root, 'src/preload/modules/thumbnail-size'))})();
-        require(${JSON.stringify(path.join(root, 'src/preload/modules/settings'))})()`)
+        window.initializeSettings = require(${JSON.stringify(path.join(root, 'src/preload/modules/settings'))});
+        //Leanback's global pointer handling can cancel native form controls.
+        window.foreignPointerEvents = 0;
+        for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) {
+            window.addEventListener(type, (event) => {
+                window.foreignPointerEvents++;
+                event.preventDefault();
+            }, true);
+        }
+        initializeSettings()`)
     await run('window.vtOpenSettingsOverlay()')
     await new Promise((resolve) => setTimeout(resolve, 120))
     await run(`document.querySelector('[data-nav-id="tab:appearance"]').click()`)
@@ -76,6 +85,40 @@ app.whenReady().then(async () => {
     assert.equal(await run(`document.querySelector('input[type="range"]').value`), '100')
     assert.equal(await run(`document.querySelector('input[type="range"]').getAttribute('aria-label')`), 'Thumbnail size')
     assert.equal(await run(`getComputedStyle(document.querySelector('.vt-focused')).borderBottomLeftRadius`), '0px')
+
+    //Dispatch browser pointer input, rather than assigning the range's value.
+    win.webContents.debugger.attach('1.3')
+    await win.webContents.debugger.sendCommand('Emulation.setFocusEmulationEnabled', { enabled: true })
+    await run('foreignPointerEvents = 0')
+    const pointer = (type, x, y) => win.webContents.debugger.sendCommand('Input.dispatchMouseEvent', {
+        type, x, y, button: type === 'mouseMoved' ? 'none' : 'left',
+        buttons: type === 'mouseReleased' ? 0 : 1, clickCount: type === 'mouseMoved' ? 0 : 1
+    })
+    const sliderRect = await run(`document.querySelector('input[type="range"]').getBoundingClientRect().toJSON()`)
+    const y = sliderRect.y + sliderRect.height / 2;
+    const x = sliderRect.x + 8 + (sliderRect.width - 16) * 0.3;
+    await pointer('mousePressed', sliderRect.right - 8, y)
+    await pointer('mouseMoved', x, y)
+    await wait()
+    assert.equal(await run(`document.querySelector('input[type="range"]').value`), '65', 'real pointer drag moves the thumb')
+    assert.equal(config.get().thumbnail_size, 100, 'pointer drag does not save before release')
+    await pointer('mouseReleased', x, y)
+    await wait()
+    assert.equal(config.get().thumbnail_size, 65, 'pointer release saves the new value')
+    assert.equal(await run('foreignPointerEvents'), 0, 'slider input does not reach Leanback')
+    await pointer('mousePressed', x, y)
+    await pointer('mouseMoved', sliderRect.left - 100, y)
+    await pointer('mouseReleased', sliderRect.left - 100, y)
+    await wait()
+    assert.equal(config.get().thumbnail_size, 50, 'dragging outside the track clamps to the minimum')
+    await pointer('mousePressed', sliderRect.left + 8, y)
+    await pointer('mouseMoved', sliderRect.right + 100, y)
+    await pointer('mouseReleased', sliderRect.right + 100, y)
+    await wait()
+    assert.equal(config.get().thumbnail_size, 100, 'pointer capture retains a drag outside the track')
+    assert.equal(await run('foreignPointerEvents'), 0)
+    win.webContents.debugger.detach()
+    await setSize(100)
 
     //A drag must not save/re-render the input until it is released.
     await run(`window.dragSlider = document.querySelector('input[type="range"]');
