@@ -1,0 +1,26 @@
+/*Scale shelf contents together so titles and focus outlines follow the images.
+  The search box, guide, settings and player remain at their native sizes.*/
+@supports (zoom: SCALE) {
+    ytlr-section-list-renderer[data-vt-thumbnail-size] {
+        zoom: SCALE;
+        width: 100% !important;
+        max-width: none !important;
+        box-sizing: border-box;
+        padding-inline-start: calc(6.5rem / SCALE - 6.5rem);
+    }
+
+    /*Use Leanback's own viewport height, including space for page headers.
+      Percentage heights here can collapse the auto-sized section list.*/
+    ytlr-section-list-renderer[data-vt-thumbnail-size] > yt-virtual-list {
+        height: calc(var(--vt-thumbnail-viewport-height) / SCALE) !important;
+    }
+
+    /*The shelf wrapper div otherwise remains 80rem wide and clips the row.
+      Leave the item wrappers' dimensions and translations to Leanback.*/
+    ytlr-section-list-renderer[data-vt-thumbnail-size] > yt-virtual-list > div > div,
+    ytlr-section-list-renderer[data-vt-thumbnail-size] ytlr-horizontal-list-renderer,
+    ytlr-section-list-renderer[data-vt-thumbnail-size] ytlr-horizontal-list-renderer > yt-virtual-list {
+        width: 100% !important;
+        max-width: none !important;
+    }
+}

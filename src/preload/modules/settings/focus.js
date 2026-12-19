@@ -58,6 +58,11 @@ function move(direction, onCategoryChange) {
     const from = current()
     if (!from) return first();
 
+    if (from.vtAdjust && (direction === 'left' || direction === 'right')) {
+        from.vtAdjust(direction === 'left' ? -1 : 1)
+        return;
+    }
+
     let next = findNext(from, direction, overlay.root())
     if (!next) return;
 

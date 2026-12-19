@@ -12,6 +12,7 @@ const { ipcRenderer } = require('electron')
 const { SPONSORBLOCK_KEYS } = require('./pages/sponsorblock')
 const { CODEC_KEYS } = require('./pages/h264ify')
 const { GUIDE_TABS } = require('./pages/guide-tabs')
+const thumbnailSize = require('../../../thumbnail-size')
 
 function ratio(locale, on, total) {
     return locale.generic.ratio.replace('{on}', on).replace('{total}', total);
@@ -95,6 +96,11 @@ module.exports = (locale) => [
                 id: 'interface',
                 rows: [
                     { type: 'toggle', key: 'hide_shorts' },
+                    {
+                        type: 'range', key: 'thumbnail_size',
+                        min: thumbnailSize.MIN, max: thumbnailSize.MAX, step: thumbnailSize.STEP,
+                        format: formatUnit('percent', 'short')
+                    },
                     {
                         type: 'link', page: 'guide_tabs',
                         title: locale.guide_tabs.title,

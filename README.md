@@ -82,6 +82,8 @@ VacuumTube has some settings that you can change, which are located in the YouTu
   - Hides YouTube Shorts from the homepage
 - Guide Tabs
   - Allows you to choose which guide tabs are shown on the sidebar
+- Thumbnail size
+  - Adjusts browsing thumbnails and their titles from 50% to 100%, in 5% steps. Drag the slider under Appearance, or focus it and use Left/Right on a keyboard or controller. Changes apply without reloading; 100% restores YouTube's default sizing.
 - Unlock Resolution
   - Removes monitor resolution cap and allows you to watch videos at any resolution
 - Filter Video Codecs

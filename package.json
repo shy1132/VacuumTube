@@ -6,6 +6,7 @@
     "scripts": {
         "start": "electron .",
         "test": "node --test",
+        "test:ui": "electron scripts/thumbnail-size-ui.cjs",
         "windows:build": "electron-builder --win",
         "mac:build": "electron-builder --mac",
         "linux:build": "electron-builder --linux",

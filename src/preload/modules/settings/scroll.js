@@ -70,6 +70,7 @@ function attach(viewportElement, listElement, thumbElement) {
     let dragging = false;
 
     viewport.addEventListener('touchstart', (e) => {
+        if (e.target.closest('input[type="range"]')) return;
         if (e.touches.length !== 1) return;
         touchStartY = e.touches[0].clientY;
         startOffset = offset;
