@@ -2,6 +2,7 @@ const fs = require('fs')
 const crypto = require('crypto')
 const electron = require('electron')
 const path = require('path')
+const thumbnailSize = require('./thumbnail-size')
 
 const userData = electron.app.getPath('userData')
 const legacyStateFile = path.join(userData, 'state.json')
@@ -30,6 +31,7 @@ const defaults = { //mess
     dislikes: false, //readds youtube dislikes via https://www.returnyoutubedislike.com/
     remove_super_resolution: false, //block "super resolution" (ai upscaled qualities)
     hide_shorts: false, //hide youtube shorts from homepage
+    thumbnail_size: thumbnailSize.DEFAULT, //browsing shelf size, 50-100% in steps of 5
     disabled_tabs: [], //disabled guide tabs
     block_continue_watching: false, //blocks the "Video paused. Continue watching?" prompt that appears after being idle for a while
     h264ify: false, // enable codec blocking feature 
@@ -113,6 +115,12 @@ function init(overrides = {}) {
         changed = true;
     }
 
+    const size = thumbnailSize.normalize(config.thumbnail_size)
+    if (config.thumbnail_size !== size) {
+        config.thumbnail_size = size;
+        changed = true;
+    }
+
     save()
 
     setInterval(save, 500)
@@ -160,6 +168,8 @@ function update(newConfig = {}) {
         ...config,
         ...newConfig
     }
+
+    config.thumbnail_size = thumbnailSize.normalize(config.thumbnail_size)
 
     changed = true;
 }

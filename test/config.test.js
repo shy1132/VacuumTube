@@ -40,6 +40,7 @@ test('creates a default config with overrides when there is none', (t) => {
     const config = configManager.init({ fullscreen: true })
 
     assert.equal(config.fullscreen, true)
+    assert.equal(config.thumbnail_size, 100)
     assert.deepEqual(readJson(path.join(userData, 'config.json')), config)
     assert.equal(fs.existsSync(path.join(userData, 'config.json.tmp')), false)
 })
@@ -99,4 +100,21 @@ test('a failed save is kept and retried', (t) => {
     fs.renameSync = originalRename
     assert.equal(configManager.save(), true)
     assert.equal(readJson(configFile).volume, 42)
+})
+
+test('thumbnail size persists across launches and normalizes saved and updated values', (t) => {
+    const userData = createUserData(t)
+    const configFile = path.join(userData, 'config.json')
+    fs.writeFileSync(configFile, JSON.stringify({ thumbnail_size: 'invalid' }))
+    const configManager = loadConfigManager(t, userData)
+    assert.equal(configManager.init().thumbnail_size, 100)
+    assert.equal(readJson(configFile).thumbnail_size, 100)
+
+    configManager.update({ thumbnail_size: 63 })
+    configManager.save()
+    assert.equal(loadConfigManager(t, userData).init().thumbnail_size, 65)
+    configManager.update({ thumbnail_size: 500 })
+    assert.equal(configManager.get().thumbnail_size, 100)
+    configManager.update({ thumbnail_size: 1 })
+    assert.equal(configManager.get().thumbnail_size, 50)
 })

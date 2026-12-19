@@ -264,10 +264,6 @@ styles the frame and the generic row types from render.js only
     border-bottom-right-radius: var(--vt-radius);
 }
 
-.vt-row.vt-focused {
-    border-radius: var(--vt-radius);
-}
-
 .vt-row:hover {
     background: var(--vt-card-hover);
 }
@@ -381,6 +377,39 @@ styles the frame and the generic row types from render.js only
 .vt-toggle.vt-toggle-on .vt-toggle-thumb {
     transform: translateX(22px);
     background: var(--vt-bg);
+}
+
+/*range slider*/
+
+.vt-row-range {
+    flex-wrap: wrap;
+    padding-top: 22px;
+}
+
+/*Keep the slider separate even when the row above it has the focus ring.*/
+.vt-card > .vt-row-range {
+    border-top: 1px solid var(--vt-line);
+}
+
+.vt-range-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 0 100%;
+}
+
+.vt-range {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    accent-color: var(--vt-text);
+    cursor: pointer;
+    touch-action: pan-x;
+}
+
+.vt-range-control .vt-row-value {
+    min-width: 4em;
+    text-align: right;
 }
 
 /*a choice's selected option*/
