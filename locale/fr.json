@@ -1,0 +1,353 @@
+
+{
+  "general": {
+    "video_copied": "Lien de la vidéo copié dans le presse-papiers",
+    "dislikes": "Je n'aime pas",
+    "steam_controller_notice": "Votre manette externe n'est pas détectée ? Essayez le plugin steamdeck-input-disabler de Decky.",
+    "encryption_error": {
+      "title": "Une erreur est survenue",
+      "text": "Impossible de décoder cette vidéo. Les films ne sont pas pris en charge dans VacuumTube en raison de leur chiffrement. Si ce problème survient avec d'autres vidéos, essayez de vous connecter ou de changer de compte.",
+      "switch_accounts": "Changer de compte",
+      "okay": "OK"
+    }
+  },
+  "settings": {
+    "generic": {
+      "title": "Paramètres",
+      "description": "Ouvre le panneau des paramètres de VacuumTube. Vous pouvez y accéder à tout moment en appuyant sur Ctrl+O sur votre clavier.",
+      "button_label": "Ouvrir les paramètres de VacuumTube",
+      "hint": "Utilisez les flèches directionnelles pour naviguer",
+      "option_count": "{count} options",
+      "translate": "Aidez à traduire VacuumTube en {language}",
+      "ratio": "{on} sur {total}"
+    },
+    "categories": {
+      "general": {
+        "title": "Général",
+        "description": "Comportement de la fenêtre VacuumTube."
+      },
+      "playback": {
+        "title": "Lecture",
+        "description": "Contrôlez la lecture et la présentation des vidéos."
+      },
+      "appearance": {
+        "title": "Apparence",
+        "description": "Personnalisez les éléments affichés et l'apparence de l'interface."
+      },
+      "controls": {
+        "title": "Commandes et appareils",
+        "description": "Méthodes de saisie et appareils connectés."
+      },
+      "advanced": {
+        "title": "Avancé",
+        "description": "Optimisations des performances et fonctionnalités facultatives."
+      }
+    },
+    "sections": {
+      "window": "Fenêtre",
+      "behavior": "Comportement",
+      "updates": "Mises à jour",
+      "content": "Contenu",
+      "quality": "Qualité et compatibilité",
+      "interface": "Interface",
+      "userstyles": "CSS personnalisé",
+      "input": "Saisie",
+      "devices": "Appareils",
+      "performance": "Performances",
+      "experimental": "Expérimental"
+    },
+    "adblock": {
+      "title": "Bloquer les publicités",
+      "description": "Bloque automatiquement les publicités dans les vidéos et les flux, sans être affecté par les méthodes de détection des bloqueurs de YouTube."
+    },
+    "sponsorblock": {
+      "title": "SponsorBlock",
+      "description": "Ignore les passages sponsorisés dans les vidéos YouTube grâce à une base de données collaborative.",
+      "categories_link": "Catégories à ignorer",
+      "categories": {
+        "sponsor": {
+          "name": "Sponsorisation",
+          "description": "Promotions rémunérées, liens d'affiliation et publicités directes. Ne comprend pas l'autopromotion ni les mentions gratuites de causes, créateurs, sites Web ou produits appréciés."
+        },
+        "selfpromo": {
+          "name": "Autopromotion / Promotion non rémunérée",
+          "description": "Similaire à la catégorie Sponsorisation, mais concerne les promotions non rémunérées ou l'autopromotion. Cela inclut les passages consacrés aux produits dérivés, aux dons ou aux collaborations."
+        },
+        "interaction": {
+          "name": "Rappels d'interaction (Abonnement)",
+          "description": "Lorsqu'une vidéo contient un court rappel invitant à aimer, s'abonner ou suivre le créateur. Si le passage est long ou porte sur un sujet précis, il doit plutôt être classé dans l'autopromotion."
+        },
+        "intro": {
+          "name": "Interlude / Animation d'introduction",
+          "description": "Un intervalle sans véritable contenu. Cela peut être une pause, une image fixe ou une animation répétitive. Ne concerne pas les transitions contenant des informations."
+        },
+        "outro": {
+          "name": "Écrans de fin / Crédits",
+          "description": "Les crédits ou les écrans de fin YouTube. Ne concerne pas les conclusions contenant des informations."
+        },
+        "preview": {
+          "name": "Aperçu / Récapitulatif",
+          "description": "Compilation d'extraits présentant le contenu à venir dans cette vidéo ou dans d'autres vidéos d'une série, lorsque toutes les informations sont répétées par la suite."
+        },
+        "hook": {
+          "name": "Accroche / Salutations",
+          "description": "Bandes-annonces racontées présentant la prochaine vidéo, salutations et messages d'au revoir. Ne doit pas ignorer les conclusions contenant des informations."
+        },
+        "filler": {
+          "name": "Digressions / Blagues",
+          "description": "Scènes hors sujet ou blagues qui ne sont pas nécessaires à la compréhension du contenu principal. Ne comprend pas les passages apportant du contexte ou des informations générales. Cette catégorie est particulièrement stricte et destinée aux personnes qui ne souhaitent pas regarder de passages humoristiques."
+        }
+      }
+    },
+    "dearrow": {
+      "title": "DeArrow",
+      "description": "Remplace les titres et les miniatures par des versions plus fidèles et moins sensationnalistes provenant d'une base de données collaborative publique. Peut ralentir le chargement, car des informations doivent être récupérées depuis un serveur."
+    },
+    "dislikes": {
+      "title": "Afficher les Je n'aime pas",
+      "description": "Utilise les données communautaires de l'API Return YouTube Dislike (returnyoutubedislike.com) pour afficher une estimation du nombre de mentions Je n'aime pas. Peut ralentir le chargement des vidéos, car des informations doivent être récupérées depuis un serveur."
+    },
+    "remove_super_resolution": {
+      "title": "Supprimer la super-résolution",
+      "description": "Supprime les qualités « Super-résolution » (améliorées par IA) des vidéos de faible qualité."
+    },
+    "hide_shorts": {
+      "title": "Masquer les Shorts",
+      "description": "Masque les YouTube Shorts sur la page d'accueil."
+    },
+    "guide_tabs": {
+      "title": "Onglets du guide",
+      "description": "Choisissez les onglets affichés dans la barre latérale. Il est recommandé de conserver l'onglet Accueil activé. Redémarrez l'application après toute modification.",
+      "tabs": {
+        "search": "Recherche",
+        "home": "Accueil",
+        "shorts": "Shorts",
+        "subscriptions": "Abonnements",
+        "library": "Bibliothèque",
+        "gaming": "Jeux vidéo",
+        "music": "Musique",
+        "news": "Actualités",
+        "podcasts": "Podcasts",
+        "movies_and_tv": "Films et séries",
+        "live": "En direct",
+        "sports": "Sports"
+      }
+    },
+    "unlock_resolution": {
+      "title": "Débloquer les résolutions",
+      "description": "Supprime la limite de résolution de l'écran et permet de regarder des vidéos dans toutes les résolutions disponibles. Redémarrez l'application après activation ou désactivation."
+    },
+    "h264ify": {
+      "title": "Filtrer les codecs vidéo",
+      "description": "Options de filtrage des codecs. Redémarrez l'application après avoir modifié une option.",
+      "enable_title": "Activer le filtre de codecs (h264ify)",
+      "enable_description": "Active le filtre de codecs. Cela peut améliorer les performances et l'autonomie sur les appareils moins puissants, mais peut réduire le nombre de résolutions disponibles.",
+      "disable_codec_title": "Désactiver {codec}",
+      "disable_codec_description": "Bloque les flux vidéo utilisant le codec {codec}.",
+      "codecs_link": "Codecs bloqués"
+    },
+    "block_continue_watching": {
+      "title": "Bloquer la confirmation de lecture",
+      "description": "Bloque le message « Vidéo mise en pause. Continuer à regarder ? » qui apparaît après une période d'inactivité."
+    },
+    "hardware_decoding": {
+      "title": "Décodage matériel",
+      "description": "Utilise votre carte graphique pour décoder les vidéos lorsque cela est possible. Désactiver cette option peut résoudre certains problèmes de lecture, mais peut provoquer des ralentissements selon les performances de votre processeur. Redémarrez l'application après modification."
+    },
+    "wayland_hdr": {
+      "title": "HDR sous Wayland",
+      "description": "Active le HDR lorsque Wayland est utilisé, mais peut entraîner des couleurs délavées sur les plateformes non compatibles. Redémarrez l'application après modification."
+    },
+    "low_memory_mode": {
+      "title": "Mode faible consommation mémoire",
+      "description": "Demande à YouTube d'activer son mode faible consommation mémoire. Cela peut améliorer les performances sur les appareils moins puissants, au prix de certains effets visuels. Redémarrez l'application après modification."
+    },
+    "fullscreen": {
+      "title": "Plein écran",
+      "description": "Active le mode plein écran et fait en sorte que VacuumTube démarre toujours dans ce mode."
+    },
+    "no_window_decorations": {
+      "title": "Supprimer les décorations de fenêtre",
+      "description": "Désactive les éléments décoratifs de la fenêtre, notamment la barre de titre et les bordures. Redémarrez l'application après modification."
+    },
+    "keep_on_top": {
+      "title": "Toujours au premier plan",
+      "description": "Active le mode Toujours au premier plan et fait en sorte que VacuumTube démarre avec sa fenêtre épinglée au-dessus de toutes les autres."
+    },
+    "auto_update": {
+      "title": "Mises à jour automatiques",
+      "description": "Télécharge les nouvelles versions en arrière-plan et les installe lorsque VacuumTube est fermé. Lorsque cette option est désactivée, vous pouvez toujours rechercher des mises à jour depuis la page À propos."
+    },
+    "pause_on_blur": {
+      "title": "Mettre en pause en arrière-plan",
+      "description": "Met en pause la vidéo lorsque VacuumTube perd le focus, par exemple lorsque vous changez de fenêtre ou réduisez l'application."
+    },
+    "default_guest_mode": {
+      "title": "Mode invité par défaut",
+      "description": "Active automatiquement le mode invité au démarrage."
+    },
+    "screensaver_enabled": {
+      "title": "Assombrissement de l'écran",
+      "description": "Assombrit l'écran après une période d'inactivité lorsque les menus sont inactifs ou qu'une vidéo est en pause."
+    },
+    "screensaver_timeout": {
+      "title": "Assombrir après",
+      "description": "Durée d'inactivité avant que l'écran ne soit assombri."
+    },
+    "screensaver_dim_percentage": {
+      "title": "Niveau d'assombrissement",
+      "description": "Définit le niveau d'assombrissement de l'écran. 100 % rend l'écran complètement noir."
+    },
+    "features": {
+      "title": "Fonctionnalités",
+      "notice_title": "Ne fait pas partie de l'expérience par défaut",
+      "notice_description": "Ces fonctionnalités facultatives étendent VacuumTube au-delà de l'expérience YouTube classique pour téléviseur. Activez-les ci-dessous pour confirmer que vous comprenez qu'elles reposent sur le fonctionnement interne de YouTube et qu'elles peuvent être modifiées ou cesser de fonctionner sans préavis.",
+      "enable_title": "Activer les fonctionnalités facultatives",
+      "enable_description": "Je comprends que ces fonctionnalités ne font pas partie de l'expérience standard de VacuumTube et qu'elles peuvent être modifiées ou cesser de fonctionner.",
+      "settings": {
+        "music_mode": {
+          "title": "Mode Musique",
+          "description": "Ajoute une option Mode Musique au menu des paramètres vidéo pour permettre une lecture audio uniquement à l'aide de l'interface musicale native de YouTube."
+        },
+        "remaining_time": {
+          "title": "Afficher le temps restant",
+          "description": "Affiche la durée restante de la vidéo dans les commandes du lecteur au lieu du temps écoulé. Prend en compte la vitesse de lecture actuelle. Appuyez sur R pour activer ou désactiver cette option pour la vidéo en cours."
+        },
+        "ultrawide": {
+          "title": "Prise en charge de l'ultra-large",
+          "description": "Étend l'interface pour remplir les écrans ultra-larges en mode plein écran. Peut entraîner certains problèmes d'affichage."
+        }
+      }
+    },
+    "userstyles": {
+      "title": "CSS personnalisé (Userstyles)",
+      "description": "Placez des fichiers .css dans le dossier userstyles pour personnaliser l'interface. Les modifications sont appliquées automatiquement.",
+      "warn_empty": "Aucun style personnalisé trouvé",
+      "open_folder": "Ouvrir le dossier Userstyles",
+      "enable": "Activer les styles personnalisés",
+      "failed_to_load": "Échec du chargement des styles personnalisés",
+      "manage_link": "Gérer les styles personnalisés"
+    },
+    "touch_overlay": {
+      "title": "Commandes tactiles",
+      "description": "Active les commandes tactiles à l'écran pour faciliter la navigation lorsqu'une entrée tactile est détectée."
+    },
+    "controller_support": {
+      "title": "Prise en charge des manettes",
+      "description": "Active la compatibilité avec les manettes de jeu, notamment pour la navigation et les commandes de lecture vidéo. Nécessite une manette externe, comme une manette Xbox."
+    },
+    "device_discoverability": {
+      "title": "Détection des appareils",
+      "description": "Permet à l'application mobile YouTube de détecter VacuumTube sur les appareils connectés au même réseau local. Redémarrez l'application après modification."
+    },
+    "mac_permissions": {
+      "title": "Autorisations",
+      "description": "Gérez les autorisations macOS utilisées par VacuumTube.",
+      "microphone_title": "Microphone",
+      "microphone_description": "Utilisé uniquement lorsque vous lancez une recherche vocale sur YouTube.",
+      "status_label": "État",
+      "status_loading": "Vérification de l'autorisation du microphone...",
+      "request_microphone": "Demander l'accès au microphone",
+      "open_microphone_settings": "Ouvrir les réglages du microphone macOS",
+      "reset_microphone": "Dépannage : réinitialiser la demande d'autorisation",
+      "relaunch_app": "Redémarrer VacuumTube",
+      "restart_required": "Les modifications effectuées dans les réglages macOS nécessitent un redémarrage de VacuumTube.",
+      "request_granted": "L'accès au microphone est autorisé. Aucune demande d'autorisation supplémentaire n'est nécessaire.",
+      "request_not_determined": "macOS n'a pas encore affiché de demande d'autorisation. Utilisez l'option Réinitialiser la demande d'autorisation, puis réessayez.",
+      "request_denied_help": "macOS n'affichera plus la demande d'autorisation tant que l'accès est refusé. Activez-le dans les réglages macOS, puis redémarrez l'application.",
+      "request_failed": "VacuumTube n'a pas pu demander l'autorisation d'accès au microphone. Ouvrez les réglages macOS et redémarrez l'application après avoir modifié l'autorisation.",
+      "resetting_microphone": "Réinitialisation de la décision d'autorisation du microphone enregistrée par macOS...",
+      "statuses": {
+        "not-determined": "Non demandé",
+        "granted": "Autorisé",
+        "denied": "Refusé",
+        "restricted": "Restreint",
+        "unknown": "Inconnu",
+        "unsupported": "Non pris en charge"
+      }
+    },
+    "about": {
+      "title": "À propos",
+      "description": "YouTube pour téléviseur, sur votre PC",
+      "version": "Version {version}",
+      "platform_label": "Plateforme",
+      "installation_label": "Installation",
+      "update_method_label": "Méthode de mise à jour",
+      "view_github": "Voir sur GitHub",
+      "latest_releases": "Dernières versions",
+      "platforms": {
+        "darwin": "macOS",
+        "win32": "Windows",
+        "linux": "Linux"
+      },
+      "architectures": {
+        "arm64": "arm64",
+        "x64": "x64",
+        "ia32": "x86"
+      },
+      "installations": {
+        "application": "Application",
+        "installer": "Application installée",
+        "portable": "Application portable",
+        "flatpak": "Flatpak",
+        "appimage": "AppImage",
+        "package": "Paquet système",
+        "development": "Version de développement",
+        "unknown": "Inconnu"
+      },
+      "update_methods": {
+        "automatic": "Installateur automatique",
+        "manual": "Téléchargement manuel",
+        "flatpak": "Flatpak"
+      },
+      "updates": {
+        "idle_title": "Mises à jour",
+        "idle_detail": "Vérifiez si une nouvelle version de VacuumTube est disponible.",
+        "check_now": "Rechercher des mises à jour",
+        "checking_title": "Recherche de mises à jour…",
+        "checking_detail": "Recherche de la dernière version de VacuumTube.",
+        "checking_button": "Recherche en cours…",
+        "current_title": "Votre application est à jour",
+        "current_detail": "VacuumTube {version} est la dernière version disponible.",
+        "check_again": "Vérifier à nouveau",
+        "available_title": "VacuumTube {version} est disponible",
+        "available_automatic_detail": "Téléchargez la mise à jour maintenant, puis redémarrez VacuumTube lorsqu'elle sera prête.",
+        "available_manual_detail": "Téléchargez la dernière version et remplacez votre version actuelle.",
+        "download_update": "Télécharger la mise à jour",
+        "download_latest": "Télécharger la dernière version",
+        "downloading_title": "Téléchargement de la mise à jour…",
+        "downloading_detail": "Téléchargement de la mise à jour : {percent} %.",
+        "downloading_button": "Téléchargement… {percent} %",
+        "ready_title": "Mise à jour prête à être installée",
+        "ready_detail": "Redémarrez VacuumTube pour installer la version {version}.",
+        "install_update": "Redémarrer et installer",
+        "error_title": "Impossible de rechercher les mises à jour",
+        "error_detail": "Vérifiez votre connexion Internet et réessayez, ou consultez la page des versions.",
+        "try_again": "Réessayer",
+        "development_title": "Version de développement",
+        "development_detail": "La recherche automatique de mises à jour est disponible uniquement dans les versions distribuées.",
+        "unsupported_title": "Recherche de mises à jour indisponible",
+        "unsupported_detail": "Utilisez la méthode de mise à jour indiquée ci-dessous pour rechercher une nouvelle version.",
+        "view_update_source": "Voir la source des mises à jour",
+        "view_releases": "Voir les dernières versions"
+      }
+    }
+  },
+  "sponsorblock": {
+    "sponsor_skipped": "Sponsorisation ignorée",
+    "selfpromo_skipped": "Autopromotion ignorée",
+    "interaction_skipped": "Rappel d'interaction ignoré",
+    "intro_skipped": "Introduction ignorée",
+    "outro_skipped": "Écran de fin ignoré",
+    "preview_skipped": "Aperçu ignoré",
+    "hook_skipped": "Accroche / Salutations ignorées",
+    "filler_skipped": "Digression / Blague ignorée"
+  },
+  "donate_unused": {
+    "setting": {
+      "title": "Faire un don",
+      "description": "Soutenez le développement de VacuumTube en faisant un don ! Vous pouvez effectuer un don en visitant shy.rocks/donate ou en cliquant sur le bouton ci-dessous pour ouvrir la page de donation dans votre navigateur.",
+      "button_label": "Faire un don"
+    }
+  }
+}
