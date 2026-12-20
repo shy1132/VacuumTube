@@ -114,6 +114,10 @@
             "title": "Hide Shorts",
             "description": "Hides YouTube Shorts from the homepage"
         },
+        "thumbnail_size": {
+            "title": "Thumbnail size",
+            "description": "Scale browsing thumbnails and their titles. 100% uses YouTube's default size. Use Left/Right to adjust"
+        },
         "guide_tabs": {
             "title": "Guide Tabs",
             "description": "Choose which sidebar guide tabs are shown. It's recommended to keep Home enabled. Relaunch after changing",

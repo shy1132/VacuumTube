@@ -31,6 +31,8 @@ the row types a schema or page can use:
               also takes { page, summary?(config) }, which adds a link to a page of extra options below it while the toggle is on
     choice  - { key, options, format?(value) } picks one of options (config values) for a config key, on a page of its own
               shows the current value formatted with format, and takes its title and description from the locale like a toggle
+    range   - { key, min, max, step, format?(value) } a slider; Left/Right adjusts while Up/Down moves focus
+              pointer drags update the label, and commit on release so rendering doesn't interrupt the drag
     link    - { page, title, summary?(config) } opens a page that has no on/off of its own
     button  - { title, run() } runs an action, which may be async
     option  - { title, selected, select() } one of a choice's options, used by its page
@@ -46,6 +48,36 @@ and the fields any row takes:
     title, description - override the text taken from the locale
 */
 const rowTypes = {
+    range(row, context) {
+        const strings = context.locale[row.key]
+        const title = row.title ?? strings?.title;
+        const format = row.format || String;
+        const value = context.config[row.key]
+        const label = el('span', { className: 'vt-row-value', textContent: format(value) })
+        const slider = el('input', {
+            type: 'range', className: 'vt-range', min: row.min, max: row.max,
+            step: row.step, value, tabindex: '-1', 'aria-label': title,
+            'aria-valuetext': format(value)
+        })
+        const node = focusable(`row:${rowId(row)}`, 'vt-row vt-row-range', [
+            info(title, row.description ?? strings?.description),
+            el('div', { className: 'vt-range-control' }, [ slider, label ])
+        ], () => {})
+
+        const set = (value) => {
+            const next = Math.max(row.min, Math.min(row.max, value))
+            if (next !== context.config[row.key]) configManager.set({ [row.key]: next })
+        }
+
+        slider.addEventListener('input', () => {
+            label.textContent = format(Number(slider.value));
+            slider.setAttribute('aria-valuetext', label.textContent)
+        })
+        slider.addEventListener('change', () => set(Number(slider.value)))
+        node.vtAdjust = (direction) => set(context.config[row.key] + direction * row.step);
+        return node;
+    },
+
     toggle(row, context) {
         const on = row.get ? !!row.get(context.config) : !!context.config[row.key]
         const strings = context.locale[row.key] //a toggle's title and description default to the locale entry for its config key
@@ -131,6 +163,8 @@ function renderRow(row, context) {
     if (!active) {
         node.classList.add('vt-inactive')
         node.vtActivate = null;
+        node.vtAdjust = null;
+        node.querySelectorAll('input').forEach((input) => { input.disabled = true })
     }
 
     if (row.type === 'toggle' && row.page && active && context.config[row.key]) {
@@ -162,7 +196,7 @@ function viewHeader({ title, description, count, badge, icon }) {
 }
 
 function countFocusable(rows) {
-    return visibleRows(rows).filter((row) => [ 'toggle', 'choice', 'link', 'button' ].includes(row.type)).length;
+    return visibleRows(rows).filter((row) => [ 'toggle', 'choice', 'range', 'link', 'button' ].includes(row.type)).length;
 }
 
 //shown under every category if the language file is missing strings

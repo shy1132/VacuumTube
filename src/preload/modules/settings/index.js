@@ -217,6 +217,7 @@ module.exports = async () => {
         toggle,
         close,
         back: goBack,
+        focus: (node) => focus.set(node),
         move: (direction) => focus.move(direction, openCategory),
         activate
     }).markOpened;

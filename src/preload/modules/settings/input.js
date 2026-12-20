@@ -2,6 +2,66 @@
 
 const controller = require('../../util/controller')
 
+let pointerActions = null;
+let draggedRange = null;
+let dragPointer = null;
+let dragInitial = null;
+
+function moveRange(range, clientX) {
+    const rect = range.getBoundingClientRect()
+    const thumb = 16; //matches .vt-range's thumb size
+    let ratio = Math.max(0, Math.min(1, (clientX - rect.left - thumb / 2) / Math.max(1, rect.width - thumb)));
+    if (getComputedStyle(range).direction === 'rtl') ratio = 1 - ratio;
+    const min = Number(range.min), max = Number(range.max), step = Number(range.step) || 1;
+    range.value = String(Math.max(min, Math.min(max, min + Math.round(ratio * (max - min) / step) * step)));
+    range.dispatchEvent(new Event('input', { bubbles: true }))
+}
+
+//Register during preload, before Leanback installs its window-level handlers.
+//Leanback cancels native range dragging and treats pointer presses as Enter.
+//Route range pointer input here, while retaining the native input for its
+//appearance, semantics, value constraints and keyboard/controller handling.
+for (const type of [ 'pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'mousedown', 'mousemove', 'mouseup', 'click' ]) {
+    window.addEventListener(type, (event) => {
+        if (!pointerActions?.isOpen()) {
+            draggedRange = null;
+            dragPointer = null;
+            return;
+        }
+        const range = draggedRange || event.target.closest?.('#vt-settings-overlay-root input[type="range"]');
+        if (!range) return;
+
+        if (type === 'pointerdown' && event.button === 0 && !range.disabled) {
+            draggedRange = range;
+            dragPointer = event.pointerId;
+            dragInitial = range.value;
+            pointerActions.focus?.(range.closest('.vt-focusable'))
+            range.setPointerCapture(event.pointerId)
+            moveRange(range, event.clientX)
+        }
+        event.stopImmediatePropagation()
+        event.preventDefault()
+        if (dragPointer !== null && event.pointerId === dragPointer) {
+            if (type === 'pointermove') moveRange(range, event.clientX)
+            if (type === 'pointerup' || type === 'pointercancel') {
+                if (type === 'pointercancel') {
+                    range.value = dragInitial;
+                    range.dispatchEvent(new Event('input', { bubbles: true }))
+                } else {
+                    moveRange(range, event.clientX)
+                }
+                if (range.hasPointerCapture(dragPointer)) range.releasePointerCapture(dragPointer)
+                dragPointer = null;
+                if (type === 'pointerup' && range.value !== dragInitial) range.dispatchEvent(new Event('change', { bubbles: true }))
+            }
+        }
+        if (type === 'pointerup' || type === 'pointercancel') {
+            //The compatibility mouseup/click events follow in the same task.
+            setTimeout(() => { if (dragPointer === null) draggedRange = null }, 0)
+        }
+    }, true)
+}
+
 const directions = {
     'ArrowUp': 'up',
     'ArrowDown': 'down',
@@ -25,10 +85,11 @@ const gamepadKeys = {
 }
 
 /**
- * @param {object} actions - isOpen(), toggle(), close(), back(), move(direction), activate(node?)
+ * @param {object} actions - isOpen(), toggle(), close(), back(), move(direction), activate(node?), focus(node)
  * @returns {{ markOpened: () => void }} - marks the open time, so the input that opened the overlay is ignored
  */
 function listen(actions) {
+    pointerActions = actions;
     let openedAt = 0;
 
     const justOpened = () => (Date.now() - openedAt) < 100;
