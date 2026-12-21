@@ -16,6 +16,12 @@
             "title": "Återinför Ogillningar",
             "description": "Använder Return YouTube Dislike API (returnyoutubedislike.com) för att återinföra ogillningar till YouTube. Saktar ner videoladdning, eftersom information måste hämtas från servern"
         },
+        "scale": {
+            "title": "Gränssnittsskala",
+            "description": "Justerar storleken på YouTube:s gränssnittselement. Sidan laddas om när du väljer en skala",
+            "current_label": "Nuvarande skala",
+            "current": "nuvarande"
+        },
         "hardware_decoding": {
             "title": "Hårdvaruavkodning",
             "description": "Använder din enhets grafikkort för att avkoda videor när det är möjligt. Att avaktivera den här funktionen kan hjälpa med uppspelningsproblem, men kan orsaka lagg beroende på din processor. Starta om appen efter du har ändrat inställningen."

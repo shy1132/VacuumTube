@@ -16,6 +16,12 @@
             "title": "Afkeren teruggeven",
             "description": "Gebruikt de Return YouTube Dislike API (returnyoutubedislike.com) om afkeerknoppen opnieuw toe te voegen aan YouTube. Vertraagt het laden van video's, omdat het informatie van de server moet ophalen"
         },
+        "scale": {
+            "title": "Interfaceschaal",
+            "description": "Past de grootte van de interface-elementen van YouTube aan. De pagina wordt opnieuw geladen wanneer je een schaal kiest",
+            "current_label": "Huidige schaal",
+            "current": "huidig"
+        },
         "hardware_decoding": {
             "title": "Hardwaredecodering",
             "description": "Gebruikt waar mogelijk uw GPU om video's te decoderen. Als u dit uitschakelt, kunnen afspeelproblemen worden opgelost, maar kan er vertraging optreden, afhankelijk van uw CPU. Herstart na het omschakelen."

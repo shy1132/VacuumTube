@@ -16,6 +16,12 @@
             "title": "Beğenmemeleri Göster",
             "description": "YouTube beğenmeyenleri göstermek için YouTube Beğenmeme API (returnyoutubedislike.com) kullanır. Sunucudan bilgi alması gerektiğinden video yüklemesini yavaşlatır"
         },
+        "scale": {
+            "title": "Arayüz Ölçeği",
+            "description": "YouTube arayüz öğelerinin boyutunu ayarlar. Bir ölçek seçtiğinizde sayfa yeniden yüklenir",
+            "current_label": "Geçerli ölçek",
+            "current": "geçerli"
+        },
         "hardware_decoding": {
             "title": "Donanımsal Kod Çözücü",
             "description": "Mümkünse videoları çözmek için GPU kullanır. Bu özelliği devre dışı bırakmak oynatma sorunlarını çözebilir, ancak CPU üstünde gecikmeye neden olabilir. Değiştirdikten sonra yeniden başlatın."

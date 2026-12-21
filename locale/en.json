@@ -110,6 +110,12 @@
             "title": "Remove Super Resolution",
             "description": "Remove \"Super resolution\" (AI upscaled) qualities from low quality videos"
         },
+        "scale": {
+            "title": "Interface Scale",
+            "description": "Adjust the size of YouTube interface elements. The page reloads when you pick a scale",
+            "current_label": "Current scale",
+            "current": "current"
+        },
         "hide_shorts": {
             "title": "Hide Shorts",
             "description": "Hides YouTube Shorts from the homepage"
