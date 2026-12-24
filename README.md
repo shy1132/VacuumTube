@@ -112,6 +112,8 @@ VacuumTube has some settings that you can change, which are located in the YouTu
   - Enables on-screen touch controls for easier navigation when touch input is detected
 - Controller Support
   - Enables support for game controllers, including navigation and video playback controls. Requires an external controller, such as an Xbox controller. Can be turned off to avoid conflicting with apps like JoyToKey
+- Keyboard Mode
+  - Makes searching with a physical keyboard work like on desktop. Start typing in any menu to search, and press Enter to submit
 - Device Discoverability
   - Allows VacuumTube to be discovered by the YouTube mobile app on devices within the same local network (DIAL)
 - Automatic Updates

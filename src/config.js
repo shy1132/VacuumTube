@@ -55,6 +55,7 @@ const defaults = { //mess
     disabled_userstyles: [], //array of filenames that are disabled
     touch_overlay: true, //whether or not to enable the touch overlay interface when touch is detected
     controller_support: true, //whether or not to enable game controller support
+    keyboard_mode: false, //whether or not to make searching with a physical keyboard work like on desktop
     device_discoverability: true, //whether or not to enable DIAL support
     auto_update: true, //whether or not to download and install updates automatically (only on installs that support it)
     screensaver_enabled: false, //whether or not to enable the inactivity dimmer screensaver
