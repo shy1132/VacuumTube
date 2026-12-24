@@ -235,6 +235,10 @@
             "title": "Controller Support",
             "description": "Enables support for game controllers, including navigation and video playback controls. Requires an external controller, such as an Xbox controller"
         },
+        "keyboard_mode": {
+            "title": "Keyboard Mode",
+            "description": "Makes searching with a physical keyboard work like on desktop. Start typing in any menu to search, and press Enter to submit"
+        },
         "device_discoverability": {
             "title": "Device Discoverability",
             "description": "Allows VacuumTube to be discovered by the YouTube mobile app on devices within the same local network. Relaunch after toggling"
