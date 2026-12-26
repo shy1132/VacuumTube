@@ -49,7 +49,7 @@ module.exports = async () => {
     })
 
     document.addEventListener('keydown', (e) => {
-        if (e.ctrlKey && e.shiftKey && e.key?.toLowerCase() === 'c') {
+        if (e.ctrlKey && e.shiftKey && shortcuts.getLetter(e) === 'c') {
             let url;
 
             let isShort = !!document.querySelector('ytlr-shorts-page')?.classList?.contains('zylon-focus')
@@ -124,7 +124,7 @@ module.exports = async () => {
 
     document.addEventListener('keydown', (e) => {
         if (!document.body.classList.contains('WEB_PAGE_TYPE_WATCH') && !document.body.classList.contains('WEB_PAGE_TYPE_SHORTS')) return;
-        if (!e.ctrlKey && !e.shiftKey && shortcuts.isShortcutKey(e) && e.key?.toLowerCase() === 'c') {
+        if (!e.ctrlKey && !e.shiftKey && shortcuts.isShortcutKey(e) && shortcuts.getLetter(e) === 'c') {
             e.stopImmediatePropagation()
             e.stopPropagation()
             toggleCaptions()

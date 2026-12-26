@@ -1,6 +1,7 @@
 //maps keyboard, controller and mouse events to overlay actions
 
 const controller = require('../../util/controller')
+const shortcuts = require('../../util/shortcuts')
 
 const directions = {
     'ArrowUp': 'up',
@@ -44,7 +45,7 @@ function listen(actions) {
     }
 
     document.addEventListener('keydown', (e) => {
-        if (e.ctrlKey && e.key.toLowerCase() === 'o') {
+        if (e.ctrlKey && shortcuts.getLetter(e) === 'o') {
             e.preventDefault()
             e.stopPropagation()
             actions.toggle()

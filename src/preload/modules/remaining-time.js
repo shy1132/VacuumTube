@@ -97,7 +97,7 @@ module.exports = () => {
     }, 250)
 
     document.addEventListener('keydown', (e) => {
-        if (e.key !== 'r' && e.key !== 'R') return;
+        if (shortcuts.getLetter(e) !== 'r') return;
         if (!shortcuts.isShortcutKey(e)) return;
         if (!isEnabled(config) || !isWatchPage()) return;
 

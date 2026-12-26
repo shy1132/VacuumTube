@@ -87,17 +87,17 @@ module.exports = async () => {
 
     //speed controls
     document.addEventListener('keydown', (e) => {
-        const key = e.key || e.keyCode; 
-        if (!key || !isWatching() || !shortcuts.isShortcutKey(e))
+        const letter = shortcuts.getLetter(e)
+        if (!letter || !isWatching() || !shortcuts.isShortcutKey(e))
             return;
 
         const speedStep = 0.25;
 
-        if (key === 'p' || key === 'P') {
+        if (letter === 'p') {
             setPlaybackRate(0) // toggle
-        } else if (key === 'a' || key === 'A') {
+        } else if (letter === 'a') {
             setPlaybackRate(-speedStep)
-        } else if (key === 'd' || key === 'D') {
+        } else if (letter === 'd') {
             setPlaybackRate(speedStep)
         } else {
             return;
