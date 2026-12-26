@@ -99,6 +99,7 @@ module.exports = async () => {
     //volume controls
     document.addEventListener('keydown', (e) => {
         const key = e.key || e.keyCode; 
+        const letter = shortcuts.getLetter(e)
         if (!key || !isWatching() || !shortcuts.isShortcutKey(e)) return;
 
         const volumeStep = 5;
@@ -108,7 +109,7 @@ module.exports = async () => {
             volume = Math.min(100, volume + volumeStep)
         } else if (key === '-' || key === 189 || key === 16001) {
             volume = Math.max(0, volume - volumeStep)
-        } else if (key === 'm' || key === 'M' || key === 77 || key === 16000) {
+        } else if (letter === 'm' || key === 77 || key === 16000) {
             muted = !muted;
         } else {
             return;
