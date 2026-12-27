@@ -47,6 +47,12 @@ Note that macOS builds are not yet signed, so they do not auto-update. For now, 
 - [Intel](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-x64.dmg)
 - [Universal](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-universal.dmg)
 
+Because the app is unsigned, macOS blocks it on first launch and it does not show up in System Settings to allow. After moving VacuumTube to Applications, remove the quarantine attribute:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/VacuumTube.app
+```
+
 ### Linux
 
 In most cases, you very likely want to use the [Flatpak](https://flathub.org/apps/rocks.shy.VacuumTube), which works across all distributions and common architectures.
