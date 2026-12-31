@@ -152,7 +152,7 @@ module.exports = () => {
             if ((Date.now() - lastTouch) >= 3000 || !config.touch_overlay) {
                 hide()
             }
-        }, 20)
+        }, 250)
 
         window.addEventListener('pointerdown', (e) => {
             if (e.pointerType !== 'touch' || !config.touch_overlay) return;

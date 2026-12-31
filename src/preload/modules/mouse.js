@@ -84,7 +84,7 @@ module.exports = () => {
         if ((Date.now() - lastUse) >= 3000) {
             hideCursor()
         }
-    }, 20)
+    }, 250)
 
     window.addEventListener('pointermove', mouseUsed, true)
     window.addEventListener('pointerdown', mouseUsed, true)
