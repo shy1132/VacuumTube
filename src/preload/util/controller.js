@@ -65,7 +65,11 @@ function pollGamepads() {
         }
     }
 
-    requestAnimationFrame(pollGamepads)
+    if (gamepads.some(g => g)) {
+        requestAnimationFrame(pollGamepads)
+    } else { //wait for one to connect instead of checking every frame
+        window.addEventListener('gamepadconnected', () => requestAnimationFrame(pollGamepads), { once: true })
+    }
 }
 
 function handleGamepad(gamepad) {
