@@ -1,0 +1,7 @@
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Cobalt/27.lts.3.1040976-gold (unlike Gecko) v8/13.8.258.54-jit gles Starboard/18, VacuumTube_DESKTOP_x8664_@YEAR@/@VERSION@ (VacuumTube, macOS) rocks.shy.VacuumTube/@VERSION@
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Cobalt/25.lts.40.1034943-gold (unlike Gecko) v8/11.4.183.24-jit gles Starboard/16, VacuumTube_DESKTOP_x8664_@YEAR@/@VERSION@ (VacuumTube, macOS) rocks.shy.VacuumTube/@VERSION@
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Cobalt/23.lts.9.1033013-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/14, VacuumTube_DESKTOP_x8664_@YEAR@/@VERSION@ (VacuumTube, macOS) rocks.shy.VacuumTube/@VERSION@
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Cobalt/22.lts.6.1031112-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/13, VacuumTube_DESKTOP_x8664_@YEAR@/@VERSION@ (VacuumTube, macOS) rocks.shy.VacuumTube/@VERSION@
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Cobalt/21.lts.5.302542-gold (unlike Gecko) v8/7.7.299.8-jit gles Starboard/12, VacuumTube_DESKTOP_x8664_@YEAR@/@VERSION@ (VacuumTube, macOS) rocks.shy.VacuumTube/@VERSION@
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Cobalt/20.lts.6.287305-gold (unlike Gecko) v8/7.7.299.8-jit gles Starboard/11, VacuumTube_DESKTOP_x8664_@YEAR@/@VERSION@ (VacuumTube, macOS) rocks.shy.VacuumTube/@VERSION@
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Cobalt/11.230279-gold (unlike Gecko) Starboard/6, VacuumTube_DESKTOP_x8664_@YEAR@/@VERSION@ (VacuumTube, macOS) rocks.shy.VacuumTube/@VERSION@
