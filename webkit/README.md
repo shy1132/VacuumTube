@@ -2,6 +2,8 @@
 
 VacuumTube for OS X 10.9 Mavericks, 10.10 Yosemite and 10.11 El Capitan, which the Electron version doesn't run on.
 
+For macOS 15 and later there is a version of its own in [`macos`](macos/README.md).
+
 It is a small native app (`main.m`) that takes the place of the Electron main process. It shows Leanback in the Mac's own WebKit view, and loads the same modules from `src/preload` into the page as a user script. Nothing in `src` is changed for it, and nothing in `src` depends on it.
 
 | System | Web engine | What has to be there |

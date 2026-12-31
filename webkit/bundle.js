@@ -1,5 +1,6 @@
 //puts src/preload and the shims into the page scripts the app loads: main.js for aqua webkit, main-safari.js and polyfills.js for the webkit safari brings
-//usage: node bundle.js <output folder>
+//usage: node bundle.js <output folder> [macos]
+//with "macos" only main.js, for macos 15 and later: a file in page/macos takes the place of the one with the same name in page
 
 const fs = require('fs')
 const path = require('path')
@@ -9,8 +10,10 @@ const esbuild = require('esbuild')
 const root = path.join(__dirname, '..')
 const preload = path.join(root, 'src/preload')
 const page = path.join(__dirname, 'page')
-const overrides = path.join(page, 'overrides')
+const macos = process.argv[3] === 'macos'
+const places = macos ? [ path.join(page, 'macos'), page ] : [ page ]
 const out = path.resolve(process.argv[2] || path.join(__dirname, 'build'))
+const overrides = places.map(p => path.join(p, 'overrides'))
 const { version } = require('../package.json')
 
 const GOOGLE_HOSTS = [ 'youtube.com', 'googlevideo.com', 'ytimg.com', 'ggpht.com', 'google.com', 'googleapis.com', 'gstatic.com', 'doubleclick.net', 'googleusercontent.com', 'youtube-nocookie.com' ]
@@ -33,6 +36,7 @@ const FLEX_GAPS = [ //safari 14.1, see shims/flex-gap.js
 ]
 
 function css(file, text, system) {
+    if (macos) return text;
     text = text.replaceAll('inset: 0;', INSET)
 
     //a sidebar row is exactly as wide as icon + gap + label, so an icon that comes out a fraction of a pixel wider pushes the label under it
@@ -76,18 +80,22 @@ function configDefaults() {
 //everything src/preload/index.js would load, plus the modules only this version has
 function modules() {
     let names = new Set()
-    for (let dir of [ path.join(preload, 'modules'), path.join(overrides, 'modules') ]) {
+    for (let dir of [ preload, ...overrides ].map(d => path.join(d, 'modules')).filter(d => fs.existsSync(d))) {
         for (let entry of fs.readdirSync(dir, { withFileTypes: true })) {
             if (entry.isDirectory()) names.add(entry.name + '/index.js')
             else if (entry.name.endsWith('.js')) names.add(entry.name)
         }
     }
-    names = [ ...names ].filter(n => [ preload, overrides ].some(d => fs.existsSync(path.join(d, 'modules', n)))).sort()
+    names = [ ...names ].filter(n => [ preload, ...overrides ].some(d => fs.existsSync(path.join(d, 'modules', n)))).sort()
     return `module.exports = [\n${names.map(n => `    [ '/src/preload/modules/${n}', () => require('preload/modules/${n}') ]`).join(',\n')}\n]`;
 }
 
-function find(base) {
-    return [ base, base + '.js', path.join(base, 'index.js') ].find(f => fs.existsSync(f) && fs.statSync(f).isFile());
+function find(...bases) {
+    return bases.flatMap(base => [ base, base + '.js', path.join(base, 'index.js') ]).find(f => fs.existsSync(f) && fs.statSync(f).isFile());
+}
+
+function shim(name) {
+    return find(...places.map(p => path.join(p, 'shims', name)));
 }
 
 //electron and node modules become shims, and a file in overrides/ takes the place of the one with the same path in src/preload
@@ -100,19 +108,19 @@ function plugin(system) {
         setup(build) {
             build.onResolve({ filter: /.*/ }, (args) => {
                 if (args.kind === 'entry-point') return;
-                if (shims[args.path]) return { path: path.join(page, 'shims', shims[args.path] + '.js') };
+                if (shims[args.path]) return { path: shim(shims[args.path]) };
 
                 let [ , place, rest ] = args.path.match(/^(shims|generated|preload|original)\/(.+)$/) || []
-                if (place === 'shims') return { path: path.join(page, 'shims', rest + '.js') };
+                if (place === 'shims') return { path: shim(rest) };
                 if (place === 'generated') return { path: rest, namespace: 'generated' };
                 if (place === 'original') return { path: find(path.join(preload, rest)) };
 
-                let from = [ overrides, preload ].find(d => args.importer.startsWith(d + path.sep))
+                let from = [ ...overrides, preload ].find(d => args.importer.startsWith(d + path.sep))
                 if (!place && !(from && args.path.startsWith('.'))) return;
 
                 let inside = place ? rest : path.relative(from, path.resolve(args.resolveDir, args.path))
                 if (inside === path.join('util', 'css') && !system) return { path: path.join(page, 'shims/native-css.js') }; //aqua webkit takes user style sheets from the app
-                let found = find(path.join(overrides, inside)) || find(path.join(preload, inside))
+                let found = find(...[ ...overrides, preload ].map(d => path.join(d, inside)))
                 return found ? { path: found } : { errors: [ { text: `can't find ${inside} in overrides or src/preload` } ] };
             })
 
@@ -135,12 +143,12 @@ function plugin(system) {
 async function main() {
     fs.mkdirSync(out, { recursive: true })
 
-    for (let system of [ false, true ]) {
+    for (let system of macos ? [ true ] : [ false, true ]) {
         await esbuild.build({
-            entryPoints: [ path.join(page, 'entry.js') ],
-            outfile: path.join(out, system ? 'main-safari.js' : 'main.js'),
+            entryPoints: [ path.join(places[0], 'entry.js') ],
+            outfile: path.join(out, system && !macos ? 'main-safari.js' : 'main.js'),
             bundle: true, format: 'iife', charset: 'utf8', legalComments: 'none', logLevel: 'warning',
-            target: system ? 'safari10.1' : 'es2020',
+            target: macos ? 'safari18' : system ? 'safari10.1' : 'es2020',
             supported: { 'const-and-let': true }, //esbuild is careful because of a bug in old safari versions with loops, which nothing here runs into
             define: {
                 __SYSTEM_WEBKIT__: String(system),
@@ -152,6 +160,12 @@ async function main() {
             },
             plugins: [ plugin(system) ]
         })
+    }
+
+    if (macos) {
+        fs.writeFileSync(path.join(out, 'Info.plist'), fs.readFileSync(path.join(__dirname, 'macos/Info.plist'), 'utf-8').replaceAll('@VERSION@', version))
+        fs.writeFileSync(path.join(out, 'user-agent.txt'), fs.readFileSync(path.join(__dirname, 'resources/user-agent.txt'), 'utf-8').replaceAll('@VERSION@', version))
+        return;
     }
 
     await esbuild.build({
