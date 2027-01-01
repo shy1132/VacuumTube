@@ -1,0 +1,15 @@
+{
+    "name": "vacuumtube-webkit",
+    "private": true,
+    "scripts": {
+        "bundle": "node bundle.js",
+        "build": "./build.sh"
+    },
+    "devDependencies": {
+        "@juggle/resize-observer": "^3.4.0",
+        "abortcontroller-polyfill": "^1.7.8",
+        "core-js": "^3.45.0",
+        "esbuild": "^0.25.0",
+        "intersection-observer": "^0.12.2"
+    }
+}

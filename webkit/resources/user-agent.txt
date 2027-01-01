@@ -1,0 +1,1 @@
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Cobalt/27.lts.3.1040976-gold (unlike Gecko) v8/13.8.258.54-jit gles Starboard/18, VacuumTube_DESKTOP_x8664_@YEAR@/@VERSION@ (VacuumTube, macOS) rocks.shy.VacuumTube/@VERSION@
