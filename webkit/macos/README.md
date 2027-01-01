@@ -37,7 +37,7 @@ The same as in the Electron version, and Cmd+, for the settings, Ctrl+Cmd+F for 
 
 ## Where it was tried
 
-It has played real YouTube video on a laptop, a Dell XPS 15 9550 set up as a Mac, with macOS 26.
+It has played real YouTube video on a laptop, a Dell XPS 15 9550 set up as a Mac, with macOS 26. Full screen works there too.
 
 The rest was tried on two of GitHub's Intel Macs, with macOS 26.7.3 and 15.8.3, built with Xcode 26. On both: start, home, search, settings, light and dark title bar, a small window, an H.264 test film with sound, the play/pause key, picture in picture, the sign-in page, recovery after the page's process was killed, and quitting. Full screen and back on 15.8.3.
 
@@ -49,7 +49,6 @@ Not tried:
 
 - A real YouTube video on macOS 15.
 - Whether a graphics chip does the decoding: there is no log of that from the laptop yet.
-- Full screen on macOS 26: it didn't work for any app on GitHub's machine, TextEdit included.
 - Voice search and Apple silicon.
 
 ## Limits
