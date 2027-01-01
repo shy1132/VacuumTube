@@ -40,7 +40,9 @@ New modules in `src/preload/modules` are picked up by themselves.
 
 ## What works, and where it was tried
 
-Version 0.6.5 of this app, compiled from this same `main.m`, played video on one 2007 laptop (an Acer Aspire 5920G set up as a Mac: Core 2 Duo, GeForce 8600M GS) on 10.9.5, 10.10.5 and 10.11.6. Its graphics card can't decode H.264, so the processor does it. One processor core is 100 %:
+Version 0.6.5 of this app, compiled from this same `main.m`, played video on one 2007 laptop (an Acer Aspire 5920G set up as a Mac: Core 2 Duo, GeForce 8600M GS) on 10.9.5, 10.10.5 and 10.11.6. Its graphics card can't decode H.264, so the processor does it. Other versions of it have played real YouTube videos on that laptop and on a second one, an Acer Aspire 8730G (GeForce 9600M GT), and were mostly stable on 10.9 to 10.11.
+
+Measured on the 5920G, where one processor core is 100 %:
 
 | System | 720p at 30 fps | 1080p at 30 fps |
 | --- | --- | --- |
